@@ -5,21 +5,29 @@
         <img width="32" src="@/assets/img/logo.png"/>
         <h1 v-if="!isMobile">{{ systemName }}</h1>
       </router-link>
+      <!-- 分割线 -->
       <a-divider v-if="isMobile" type="vertical"/>
+      <!-- 侧边导航折叠 -->
       <a-icon v-if="layout !== 'head'" class="trigger" :type="collapsed ? 'menu-unfold' : 'menu-fold'"
               @click="toggleCollapse"/>
+      <!-- 顶部导航栏 -->
       <div v-if="layout !== 'side' && !isMobile" class="admin-header-menu" :style="`width: ${menuWidth};`">
         <i-menu class="head-menu" :theme="headerTheme" mode="horizontal" :options="menuData" @select="onSelect"/>
       </div>
       <div :class="['admin-header-right', headerTheme]">
+        <!-- 头部导航区-搜索-->
         <header-search class="header-item" @active="val => searchActive = val"/>
+        <!-- 帮助文档  shield-liuxiping: 取消帮助文档功能-->
         <a-tooltip class="header-item" title="帮助文档" placement="bottom">
           <a href="https://iczer.gitee.io/vue-antd-admin-docs/" target="_blank">
             <a-icon type="question-circle-o"/>
           </a>
         </a-tooltip>
+        <!-- 头部导航区-消息通知-->
         <header-notice class="header-item"/>
+        <!-- 头部导航区-个人信息 -->
         <header-avatar class="header-item"/>
+        <!-- 语言切换 -->
         <a-dropdown class="lang header-item">
           <div>
             <a-icon type="global"/>
