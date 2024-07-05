@@ -2,6 +2,9 @@ import TabsView from '@/layouts/tabs/TabsView'
 import BlankView from '@/layouts/BlankView'
 import PageView from '@/layouts/PageView'
 
+/*
+  使用异步路由, 此页面不再启任何作用
+*/
 // 路由配置
 const options = {
   routes: [
