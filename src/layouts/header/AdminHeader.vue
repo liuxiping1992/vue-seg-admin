@@ -15,16 +15,21 @@
         <i-menu class="head-menu" :theme="headerTheme" mode="horizontal" :options="menuData" @select="onSelect"/>
       </div>
       <div :class="['admin-header-right', headerTheme]">
-        <!-- 头部导航区-搜索-->
+        <!-- 头部导航区-搜索
         <header-search class="header-item" @active="val => searchActive = val"/>
-        <!-- 帮助文档  shield-liuxiping: 取消帮助文档功能-->
+        -->
+        <!-- 帮助文档  shield-liuxiping: 取消帮助文档功能
         <a-tooltip class="header-item" title="帮助文档" placement="bottom">
           <a href="https://iczer.gitee.io/vue-antd-admin-docs/" target="_blank">
             <a-icon type="question-circle-o"/>
           </a>
         </a-tooltip>
-        <!-- 头部导航区-消息通知-->
+        -->
+        <!-- 头部导航区-消息通知
         <header-notice class="header-item"/>
+        -->
+        <!-- 头部导航区-全屏-->
+        <header-screenfull />
         <!-- 头部导航区-个人信息 -->
         <header-avatar class="header-item"/>
         <!-- 语言切换 -->
@@ -44,15 +49,17 @@
 </template>
 
 <script>
-import HeaderSearch from './HeaderSearch'
-import HeaderNotice from './HeaderNotice'
-import HeaderAvatar from './HeaderAvatar'
+// import HeaderSearch from './HeaderSearch'      // 导入 头部导航区-搜索
+// import HeaderNotice from './HeaderNotice'      // 导入 头部导航区-消息通知
+import HeaderScreenfull from "./HeaderScreenfull" // 页面全屏
+import HeaderAvatar from './HeaderAvatar'         // 导入 头部导航区-个人信息
 import IMenu from '@/components/menu/menu'
 import {mapState, mapMutations} from 'vuex'
 
 export default {
   name: 'AdminHeader',
-  components: {IMenu, HeaderAvatar, HeaderNotice, HeaderSearch},
+  // components: {IMenu, HeaderAvatar, HeaderNotice, HeaderSearch},
+  components: {IMenu, HeaderAvatar, HeaderScreenfull},
   props: ['collapsed', 'menuData'],
   data() {
     return {
