@@ -1,0 +1,6 @@
+## version
+
+
+# COMM_RELEASE
+- 1.0.0-RELEASE  
+    测试能启动
