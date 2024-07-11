@@ -2,6 +2,7 @@ export default {
   namespaced: true,
   state: {
     user: undefined,
+    systemUser: undefined,
     permissions: null,
     roles: null,
     routesConfig: null
@@ -17,6 +18,17 @@ export default {
         }
       }
       return state.user
+    },
+    systemUser: state => {
+      if (!state.systemUser) {
+        try {
+          const systemUser = localStorage.getItem(process.env.VUE_APP_SYSTEM_USER_KEY)
+          state.systemUser = JSON.parse(systemUser)
+        } catch (e) {
+          console.error(e)
+        }
+      }
+      return state.systemUser
     },
     permissions: state => {
       if (!state.permissions) {
@@ -59,6 +71,10 @@ export default {
     setUser (state, user) {
       state.user = user
       localStorage.setItem(process.env.VUE_APP_USER_KEY, JSON.stringify(user))
+    },
+    setSystemUser (state, systemUser) {
+      state.systemUser = systemUser
+      localStorage.setItem(process.env.VUE_APP_SYSTEM_USER_KEY, JSON.stringify(systemUser))
     },
     setPermissions(state, permissions) {
       state.permissions = permissions

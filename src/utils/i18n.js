@@ -3,6 +3,10 @@ import VueI18n from 'vue-i18n'
 import routesI18n from '@/router/i18n'
 import './Objects'
 import {getI18nKey} from '@/utils/routerUtil'
+import vxeTableUS from 'vxe-table/lib/locale/lang/en-US'    // 引入vxe-table的英文包
+import vxeTableCN from 'vxe-table/lib/locale/lang/zh-CN'    // 引入vxe-table的英文包
+import elementUS from 'element-ui/lib/locale/lang/en'       // 引入element-ui的英文包
+import elementCN from 'element-ui/lib/locale/lang/zh-CN'    // 引入element-ui的中文包
 
 /**
  * 创建 i18n 配置
@@ -16,6 +20,10 @@ function initI18n(locale, fallback) {
     locale,
     fallbackLocale: fallback,
     silentFallbackWarn: true,
+    messages: {
+      US: { ...elementUS, ...vxeTableUS },
+      CN: { ...elementCN, ...vxeTableCN }
+    }
   }
   return new VueI18n(i18nOptions)
 }

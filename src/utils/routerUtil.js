@@ -75,9 +75,11 @@ function parseRoutes(routesConfig, routerMap) {
       redirect: routeCfg.redirect || router.redirect,
       meta: {...meta, authority: meta.authority || '*'}
     }
+    /*
     if (router.beforeEnter) {
       route.beforeEnter = router.beforeEnter
     }
+    */
     if (routeCfg.invisible || router.invisible) {
       route.meta.invisible = true
     }
@@ -87,6 +89,18 @@ function parseRoutes(routesConfig, routerMap) {
     routes.push(route)
   })
   return routes
+}
+
+/**
+ * 加载路由 添加根目录root 和 dome页面
+ * @param routesConfig {RouteConfig[]} 路由配置
+ */
+function loadRoutesAddRoot(routesConfig) {
+  /* 4.获取路由配置 */
+  routesConfig = routesConfig !=null ? routesConfig : ['demo'];
+  routesConfig =[{router: 'root', children:routesConfig}];
+  /* 4-1. 加载路由 */
+  loadRoutes(routesConfig);
 }
 
 /**
@@ -120,7 +134,8 @@ function loadRoutes(routesConfig) {
   if (asyncRoutes) {
     if (routesConfig && routesConfig.length > 0) {
       const routes = parseRoutes(routesConfig, routerMap)
-      const finalRoutes = mergeRoutes(basicOptions.routes, routes)
+      // const finalRoutes = mergeRoutes(basicOptions.routes, routes)
+      const finalRoutes = deepMergeRoutes(basicOptions.routes, routes)
       formatRoutes(finalRoutes)
       router.options = {...router.options, routes: finalRoutes}
       router.matcher = new Router({...router.options, routes:[]}).matcher
@@ -215,7 +230,7 @@ function formatAuthority(routes, pAuthorities = []) {
       let authority = {}
       if (!meta.authority) {
         authority = defaultAuthority
-      }else if (typeof meta.authority === 'string' || Array.isArray(meta.authority)) {
+      } else if (typeof meta.authority === 'string') {
         authority.permission = meta.authority
       } else if (typeof meta.authority === 'object') {
         authority = meta.authority
@@ -270,4 +285,4 @@ function loadGuards(guards, options) {
   })
 }
 
-export {parseRoutes, loadRoutes, formatAuthority, getI18nKey, loadGuards, deepMergeRoutes, formatRoutes, setAppOptions}
+export { parseRoutes, loadRoutes, loadRoutesAddRoot, formatAuthority, getI18nKey, loadGuards, mergeRoutes, deepMergeRoutes, formatRoutes, setAppOptions }

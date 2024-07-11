@@ -2,9 +2,9 @@ import axios from 'axios'
 import Cookie from 'js-cookie'
 
 // 跨域认证信息 header 名
-const xsrfHeaderName = 'Authorization'
+const xsrfHeaderName = 'token'
 
-axios.defaults.timeout = 5000
+axios.defaults.timeout = 500000000                     //设置超时时间，单位毫秒
 axios.defaults.withCredentials= true
 axios.defaults.xsrfHeaderName= xsrfHeaderName
 axios.defaults.xsrfCookieName= xsrfHeaderName
@@ -20,7 +20,8 @@ const AUTH_TYPE = {
 // http method
 const METHOD = {
   GET: 'get',
-  POST: 'post'
+  POST: 'post',
+  DELETE: 'delete'
 }
 
 /**
@@ -36,20 +37,23 @@ async function request(url, method, params, config) {
       return axios.get(url, {params, ...config})
     case METHOD.POST:
       return axios.post(url, params, config)
+    case METHOD.DELETE:
+      return axios.delete(url, { params, ...config })
     default:
       return axios.get(url, {params, ...config})
   }
 }
 
 /**
- * 设置认证信息
+ * 设置认证信息到 浏览器Cookie
  * @param auth {Object}
  * @param authType {AUTH_TYPE} 认证类型，默认：{AUTH_TYPE.BEARER}
  */
 function setAuthorization(auth, authType = AUTH_TYPE.BEARER) {
   switch (authType) {
     case AUTH_TYPE.BEARER:
-      Cookie.set(xsrfHeaderName, 'Bearer ' + auth.token, {expires: auth.expireAt})
+      //Cookie.set(xsrfHeaderName, 'Bearer ' + auth.token, { expires: auth.expireAt })
+      Cookie.set(xsrfHeaderName, auth.token, { expires: auth.expireAt })
       break
     case AUTH_TYPE.BASIC:
     case AUTH_TYPE.AUTH1:
@@ -60,7 +64,7 @@ function setAuthorization(auth, authType = AUTH_TYPE.BEARER) {
 }
 
 /**
- * 移出认证信息
+ * 浏览器Cookie 移出认证信息
  * @param authType {AUTH_TYPE} 认证类型
  */
 function removeAuthorization(authType = AUTH_TYPE.BEARER) {
