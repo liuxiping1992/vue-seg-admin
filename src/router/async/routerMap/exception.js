@@ -174,6 +174,13 @@ const routerMap_exception = {
         component: () => import('@/pages/components/Palette')
     },
 
+
+    personalCenter: {
+        path: 'personalCenter',
+        name: 'personalCenter',
+        component: () => import('@/pages/exception/personalCenter/personalCenter')
+    },
+
     linkPage: {
         name: '其它系统',
         component: view.blank,
@@ -241,6 +248,12 @@ const routerConfig_exception = [
         router: 'root',
         children: [
             'demo',
+            {
+                router: 'personalCenter',
+                path: '/personalCenter',
+                name: 'personalCenter',
+                meta: {invisible: true}
+            },
             {
                 router: 'linkPage',
                 meta: {invisible: false},

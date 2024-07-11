@@ -1,9 +1,11 @@
 import { routerMap_exception, routerConfig_exception } from './routerMap/exception.js'
+import { routerMap_userService, routerConfig_userService } from './routerMap/userService.js'
 
 
 // 路由组件注册
 const routerMap = {
   ...routerMap_exception,
+  ...routerMap_userService,
 
 }
 
@@ -12,6 +14,7 @@ const routerMap = {
 function getroutesConfig() {
   const router_default = routerConfig_exception;
   const root_children = [
+    ...routerConfig_userService,
   ]
   router_default.forEach(item => {
     if (item.router === "root") {
