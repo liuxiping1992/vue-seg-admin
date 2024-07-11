@@ -38,9 +38,9 @@ const routerMap_exception = {
         redirect: '/login',
         component: view.tabs
     },
-    main:{
+    demo:{
         name: '工作台',
-        component: () => import('@/pages/main/main')
+        component: () => import('@/pages/demo/demo')
     },
     dashboard: {
         name: 'Dashboard',
@@ -240,7 +240,7 @@ const routerConfig_exception = [
     {
         router: 'root',
         children: [
-            'main',
+            'demo',
             {
                 router: 'linkPage',
                 meta: {invisible: false},

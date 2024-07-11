@@ -5,7 +5,7 @@
 <script>
 import {mapState} from 'vuex'
 export default {
-  name: 'main',
+  name: 'demo',
   computed: {
     ...mapState('setting', ['pageMinHeight']),
     minHeight() {
