@@ -4,7 +4,7 @@ import {initRouter} from './router'
 import './theme/index.less'
 import Antd from 'ant-design-vue'
 import Viser from 'viser-vue'
-// import '@/mock'  //mock 会污染blob方式的文件下载
+import '@/mock'  //mock 会污染blob方式的文件下载
 import store from './store'
 import 'animate.css/source/animate.css'
 import Plugins from '@/plugins'
