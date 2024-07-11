@@ -1,0 +1,2 @@
+import productionBOMCallMaterial from './productionBOMCallMaterial.vue'
+export default productionBOMCallMaterial

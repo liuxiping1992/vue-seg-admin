@@ -1,0 +1,2 @@
+import availabilityStaticMaterial from './availabilityStaticMaterial.vue'
+export default availabilityStaticMaterial
