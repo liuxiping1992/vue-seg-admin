@@ -83,6 +83,7 @@
       "parser": "babel-eslint"
     },
     "rules": {
+      "no-debugger":"off",
       "no-unused-vars":"off"
     }
   },
