@@ -82,9 +82,15 @@
       <vxe-column field="upBomDes" :title="$t('upBomDes')" :visible="true" ></vxe-column>
 
       <!-- 数据表格列 - 操作 -->
-      <vxe-column field="operation" :title="$t('operation')" align="center" width="700">
+      <vxe-column field="bom_operation" :title="$t('operation')" align="center" >
         <template #default="{ row }">
           <vxe-button size="mini" @click="openUpBOMDataWindowEvent(row)">{{$t('upBOMData')}}</vxe-button>
+        </template>
+      </vxe-column>
+
+      <!-- 数据表格列 - 操作 -->
+      <vxe-column field="sap_operation" :title="$t('operation')" align="center" width="600">
+        <template #default="{ row }">
           <vxe-button size="mini" @click="exportExcelByBOMTRANSFER_V1Event(row)">{{$ta('download|SAP BOM|data|(bom)')}}</vxe-button>
           <vxe-button size="mini" @click="exportExcelByCS12_V1Event(row)">{{$ta('download|SAP BOM|data|(cs12_v1)')}}</vxe-button>
           <vxe-button size="mini" @click="exportExcelByCS12_V2Event(row)">{{$ta('download|SAP BOM|data|(cs12_v2)')}}</vxe-button>

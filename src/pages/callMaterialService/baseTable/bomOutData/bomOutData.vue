@@ -28,7 +28,7 @@
 			<template #tools>
 				<a-space size="middle" style="margin-right: 12px;" >
           <!--重新获取BOM数据 按钮-->
-          <a-button size="small" type="text"  @click="regainDBEvent()" >
+          <a-button size="small" type="text"  @click="regainDBEvent()" disabled="false">
             <a-icon type="read" />{{$t('regainDB')}}
           </a-button>
 				</a-space>
