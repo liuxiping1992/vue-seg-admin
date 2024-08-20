@@ -18,3 +18,5 @@
   复制原来的
 - 1.0.1-RELEASE  
   对应 call-material-service 1.1.8-RELEASE
+- 1.0.2-RELEASE  
+  静态叫料，控制面板显示修改
