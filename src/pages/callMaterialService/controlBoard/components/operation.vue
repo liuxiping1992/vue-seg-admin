@@ -16,28 +16,31 @@
           {{this.$ta('start|production')}}
         </vxe-button>
       </a-descriptions-item>
-      <a-descriptions-item :label="$ta('refresh|operation')" v-if="hasLineCode">
+      <a-descriptions-item :label="$ta('refresh|operation')" v-if="hasLineCode" >
         <a-switch v-model="autoRefresh" :checked-children="$ta('auto|refresh')" :un-checked-children="$ta('manual|refresh')"/>
         <vxe-button type="button" size="mini" @click="refreshEvent()" v-if="!autoRefresh">
           <a-icon type="reload" />
           {{this.$t('refresh')}}
         </vxe-button>
       </a-descriptions-item>
+      <!-- 定时执行 时间只在页面加载时生效 -->
       <a-descriptions-item :label="$ta('set')" v-if="hasLineCode">
-        <vxe-input v-model="refreshTime" :placeholder="$ta('set|refresh|time')" type="integer" min="60" max="360" style="max-width: 80px">
+        <vxe-input v-model="refreshTime" :placeholder="$ta('set|refresh|time')" type="integer" min="30" max="360" style="max-width: 80px" disabled>
           <template #suffix>
             S
           </template>
         </vxe-input>
       </a-descriptions-item>
+
       <a-descriptions-item :label="$ta('refresh|show')" v-if="hasLineCode" :span="2">
         {{this.lastRefreshShow}}
       </a-descriptions-item>
+      <!--
       <a-descriptions-item label="开发测试" :span="2">
         <vxe-button type="button" status="warning" size="mini" @click="calculateQuantityEvent(operation.lineCode)">计算产量</vxe-button>
         <vxe-button type="button" status="warning" size="mini" @click="calculateComponentEvent(operation.lineCode)">计算原材料</vxe-button>
-
       </a-descriptions-item>
+      -->
 
     </a-descriptions>
 
@@ -93,7 +96,7 @@ export default {
   data: function () {
     return {
       hasLineCode: false,
-      refreshTime: 300,
+      refreshTime: 30,
       timer: '',
       autoRefresh: false,
       lastRefreshShow: '******',

@@ -35,7 +35,8 @@
             </a-row>
             <a-row :gutter="16" >
               <a-col :span="24">
-                <a-tabs default-active-key="1" class="card-bottom card-background-color" :style="{'height': this.cardBottomHeight}" >
+                <a-tabs default-active-key="2" class="card-bottom card-background-color" :style="{'height': this.cardBottomHeight}" >
+                  <!-- 看板叫料 -->
                   <a-tab-pane key="1" :tab="$t('callKanBan')">
                     <callKanBan style="padding: 0px 10px 10px 10px"
                               :height="this.tableHeight1"
@@ -43,18 +44,21 @@
                               @okHandleLineChangeEvent="okHandleLineChangeEvent"
                     ></callKanBan>
                   </a-tab-pane>
+                  <!-- 原材料消耗 -->
                   <a-tab-pane key="2" :tab="$t('componentUseCount')">
                     <useCount style="padding: 0px 10px 10px 10px"
                       :height="this.tableHeight1"
                       :inputData="this.controlBoardVO.componentUseCount"
                     ></useCount>
                   </a-tab-pane>
-                  <a-tab-pane key="3" :tab="$t('productionMaterialNeed')">
+                  <!-- 总成物料需求 -->
+                  <a-tab-pane key="3" :tab="$t('productionMaterialNeed')" disabled >
                     <productionMaterialNeed style="padding: 0px 10px 10px 10px"
                       :height="this.tableHeight1"
                       :inputData="this.controlBoardVO.productionMaterialNeed"
                     ></productionMaterialNeed>
                   </a-tab-pane>
+                  <!-- 产线总成生产记录 -->
                   <a-tab-pane key="4" :tab="$t('lineMaterialRecord')" >
                     <line-record
                         ref="lineRecord"
