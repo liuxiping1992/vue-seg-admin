@@ -27,10 +27,7 @@ export async function findList(searchDTO) {
 /**
  * 查询分页
  */
-export async function findPage(tablePage) {
-    const pageNum = {'pageNum': tablePage.currentPage};
-    const pageSize = {'pageSize': tablePage.pageSize};
-    const params = {...pageNum, ...pageSize, ...tablePage.params};
+export async function findPage(params) {
     return request(CALL_MATERIAL_SERVICE_URL + '/callMaterial/callKanban/findPage'
         , METHOD.GET
         , params
