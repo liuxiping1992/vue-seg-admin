@@ -48,6 +48,24 @@
           </a-card-meta>
         </a-card>
       </a-col>
+      <!-- 驾驶舱 -->
+      <a-col :xxl="6" :xl="8" :lg="12" :md="12" :sm="24" :xs="24">
+        <a-card :hoverable="true" @click="goToAnalysisManage" class="cursor" style="min-height: 150px" >
+          <a-card-meta>
+            <div class="card-meta-title" slot="title">
+              <el-tooltip :open-delay=openDelay :content="$t('analysisManage')" placement="top">
+                <p class="content-title" >{{ $t("analysisManage") }}</p>
+              </el-tooltip>
+            </div>
+            <a-avatar class="card-avatar" slot="avatar" :src="cardAvatar.SEG_logo" size="large" />
+            <div class="meta-content" slot="description">
+              <el-tooltip :open-delay=openDelay :content="$t('analysisDesc')" placement="top">
+                <p class="content-avatar" >{{ $t("analysisDesc") }}</p>
+              </el-tooltip>
+            </div>
+          </a-card-meta>
+        </a-card>
+      </a-col>
     </a-row>
 
 
@@ -412,6 +430,9 @@ export default {
     },
     goToControlBoardManage() {
       this.$router.push('/callMaterialService/controlBoard');
+    },
+    goToAnalysisManage(){
+      this.$router.push('/callMaterialService/analysis');
     },
 
     /* 系统运行数据报表 */

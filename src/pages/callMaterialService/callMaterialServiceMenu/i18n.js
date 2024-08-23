@@ -15,6 +15,8 @@ module.exports = {
       startProductionDesc: '开始生产。产线开始生产某个总成...',
       controlBoardManage: '产线生产控制台',
       controlBoardDesc: '产线生产控制台...',
+      analysisManage: '驾驶舱',
+      analysisDesc: '大屏展示 驾驶舱...',
 
       sysRunDataReportForms: '系统运行数据报表',
       lineMaterialStatusReportForm: '产线生产状态报表',
@@ -67,6 +69,8 @@ module.exports = {
       startProductionDesc: 'Start Production.The production line begins to produce a material...',
       controlBoardManage: 'Production control board',
       controlBoardDesc: 'Production control board...',
+      analysisManage: 'Cockpit',
+      analysisDesc: 'Cockpit ...',
 
       sysRunDataReportForms: 'System operation data report',
       lineMaterialStatusReportForm: 'Production status report of production line',

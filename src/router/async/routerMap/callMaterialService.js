@@ -70,6 +70,11 @@ const routerMap_callMaterialService = {
     },
 
 
+    callMaterial_analysis: {
+        path: 'analysis',
+        name: '驾驶舱',
+        component: () => import('@/pages/callMaterialService/analysis/analysis')
+    },
     callMaterial_operationLog: {
         path: 'operationLog',
         name: '操作日志',
@@ -159,6 +164,11 @@ const routerConfig_callMaterialService = [
             {
                 router: 'callMaterial_controlBoard',
                 name: '控制台',
+                meta: {invisible: true},
+            },
+            {
+                router: 'callMaterial_analysis',
+                name: '驾驶舱',
                 meta: {invisible: true},
             },
 

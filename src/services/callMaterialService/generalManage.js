@@ -78,6 +78,16 @@ export async function getControlBoardData(lineCode) {
     )
 }
 
+
+/**
+ * 大屏展示 驾驶舱
+ */
+export async function getCallMaterAnalysis() {
+    return request(CALL_MATERIAL_SERVICE_URL + '/callMaterial/generalManage/getCallMaterAnalysis/'
+        , METHOD.GET
+    )
+}
+
 /**
  * 停止生产流程
  */
