@@ -20,3 +20,5 @@
   对应 call-material-service 1.1.8-RELEASE
 - 1.0.2-RELEASE  
   静态叫料，控制面板显示修改
+- 1.0.3-RELEASE  
+  静态叫料，增加大屏展示驾驶舱
