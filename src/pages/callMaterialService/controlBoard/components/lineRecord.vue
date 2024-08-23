@@ -63,6 +63,7 @@ const config_data = [
 
 import VXETable from "vxe-table";
 import {findPage} from "@/services/callMaterialService/lineMaterialRecord.js";
+import StrUtil from "@/utils/StrUtil";
 export default {
   name: "lineRecord",
   i18n: require("./i18n-lineRecord"),
@@ -76,10 +77,12 @@ export default {
   watch: {
     lineCode:{
       handler(newVal) {
-        if( newVal == null ){
+        if(StrUtil.isBlank(newVal)){
           this.tableData = [];
         }else{
-          this.getPage(newVal);
+          /*赋值搜索 创建时间*/
+          this.tablePage.params = {'lineCode':newVal};
+          this.getPage();
         }
       },
       deep: true,
@@ -117,10 +120,10 @@ export default {
     },
 
     /* 获得数据清单 */
-    getPage(lineCode) {
+    getPage() {
       this.loading = true;
       /*赋值搜索 创建时间*/
-      this.tablePage.params = {'lineCode':lineCode};
+      //this.tablePage.params = {'lineCode':lineCode};
       findPage(this.tablePage)
           .then((res) => {
             const res_data = res.data;
