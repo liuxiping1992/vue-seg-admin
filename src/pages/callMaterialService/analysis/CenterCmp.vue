@@ -75,10 +75,17 @@ export default {
       immediate: true,
     },
     kanBanStatusCount:{
-      handler(newVal, oldVal) {
+      handler(newVal, oldVal) { debugger
         console.log(newVal, oldVal);
-        if( newVal != null ){
-          XEUtils.set(this.config, 'data', newVal);
+        if( newVal != null ){ debugger
+          this.config = {
+            'data':newVal,
+            'color':['#00baff', '#3de7c9', '#fff', '#ffc530', '#469f4b'],
+            'radius': '50%',
+            'activeRadius': '60%',
+            'lineWidth': 30,
+            'digitalFlopToFixed': 2
+        };
         }
       },
       deep: true,
@@ -99,7 +106,6 @@ export default {
           {name: '失败',value: 1},
           {name: '取消',value: 1}
         ],
-        color: ['#00baff', '#3de7c9', '#fff', '#ffc530', '#469f4b'],
         lineWidth: 30,
         radius: '55%',
         activeRadius: '60%'
