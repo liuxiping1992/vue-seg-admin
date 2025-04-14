@@ -11,3 +11,5 @@
   静态叫料，增加大屏展示驾驶舱
 - 1.0.4-RELEASE  
   修复动态环图的显示
+- 1.0.5-RELEASE 
+  同步 BASE-COPY分支1.0.1-RELEASE的所有修改。合并冲突RELEASE.md文件，接受BASE-COPY的修改
