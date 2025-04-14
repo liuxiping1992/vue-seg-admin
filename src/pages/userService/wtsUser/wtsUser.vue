@@ -5,7 +5,6 @@
     <vxe-toolbar perfect :refresh="{ query: reload }" export custom>
       <template #buttons>
 
-        <a-space size="middle">
 
 
           <a-button size="small" type="text"  @click="refresWTS"  v-auth="'edit'"  >
@@ -49,7 +48,6 @@
             <my-icon type="segicon-chaxun"/>{{$t('tableMenu.search')}}
           </a-button>
 
-        </a-space>
         <!--
         <a-button size="small" type="text"  @click="toggle" v-auth="'delete'" >
           <my-icon type="segicon-baocun"/>{{$t('operation.saveEdit')}}
@@ -77,34 +75,34 @@
       <vxe-column type="seq" title="No." width="60"></vxe-column>
 
       <!-- 数据表格列 - userUid -->
-      <vxe-column field="userUid" :title="$t('tableRow.userUid')" :visible="false" ></vxe-column>
+      <vxe-column field="userUid" :title="$t('tableRow.userUid')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 公司编码 -->
-      <vxe-column field="compCode" :title="$t('tableRow.compCode')" :visible="false" ></vxe-column>
+      <vxe-column field="compCode" :title="$t('tableRow.compCode')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 公司名称 -->
-      <vxe-column field="compName" :title="$t('tableRow.compName')" :visible="false" ></vxe-column>
+      <vxe-column field="compName" :title="$t('tableRow.compName')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 部门编码 -->
-      <vxe-column field="deptCode" :title="$t('tableRow.deptCode')" ></vxe-column>
+      <vxe-column field="deptCode" :title="$t('tableRow.deptCode')" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 部门名称 -->
-      <vxe-column field="deptName" :title="$t('tableRow.deptName')" :visible="false" ></vxe-column>
+      <vxe-column field="deptName" :title="$t('tableRow.deptName')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 工号 -->
-      <vxe-column field="userCode" :title="$t('tableRow.userCode')" ></vxe-column>
+      <vxe-column field="userCode" :title="$t('tableRow.userCode')" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 登录名 -->
-      <vxe-column field="loginName" :title="$t('tableRow.loginName')" :visible="false" ></vxe-column>
+      <vxe-column field="loginName" :title="$t('tableRow.loginName')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 用户姓名 -->
-      <vxe-column field="userName" :title="$t('tableRow.userName')" ></vxe-column>
+      <vxe-column field="userName" :title="$t('tableRow.userName')" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 英文名 -->
-      <vxe-column field="userNameEn" :title="$t('tableRow.userNameEn')" ></vxe-column>
+      <vxe-column field="userNameEn" :title="$t('tableRow.userNameEn')" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 人员状态 -->
-      <vxe-column field="userStatus" :title="$t('tableRow.userStatus')" width="100">
+      <vxe-column field="userStatus" :title="$t('tableRow.userStatus')" :min-width="100">
         <template #default="{ row }">
           <!-- 正常 -->
           <div v-if="row.userStatus === 1">
@@ -126,7 +124,7 @@
       </vxe-column>
 
       <!-- 数据表格列 - 性别 -->
-      <vxe-column field="sex" :title="$t('tableRow.sex')" width="100" >
+      <vxe-column field="sex" :title="$t('tableRow.sex')" :min-width="100">
         <template #default="{ row }">
         <!-- 男 -->
         <div v-if="row.sex === 1">
@@ -143,17 +141,17 @@
       </template></vxe-column>
 
       <!-- 数据表格列 - 证件号 -->
-      <vxe-column field="zjhm" :title="$t('tableRow.zjhm')" >
+      <vxe-column field="zjhm" :title="$t('tableRow.zjhm')" :min-width="100">
         <template #default="{ row }">
           {{formatzjhm(row.zjhm)}}
         </template>
       </vxe-column>
 
       <!-- 数据表格列 - 使用_类型 -->
-      <vxe-column field="employType" :title="$t('tableRow.employType')" :visible="false" ></vxe-column>
+      <vxe-column field="employType" :title="$t('tableRow.employType')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 员工职级 -->
-      <vxe-column field="zhiji" :title="$t('tableRow.zhiji')" >
+      <vxe-column field="zhiji" :title="$t('tableRow.zhiji')" :min-width="100">
         <template #default="{ row }">
           <!-- 白领 -->
           <div v-if="row.zhiji === '10' ">
@@ -171,7 +169,7 @@
       </vxe-column>
 
       <!-- 数据表格列 - 员工类别 -->
-      <vxe-column field="leibie" :title="$t('tableRow.leibie')" >
+      <vxe-column field="leibie" :title="$t('tableRow.leibie')" :min-width="100">
         <template #default="{ row }">
           <!-- LD -->
           <div v-if="row.leibie === 1 ">
@@ -233,31 +231,31 @@
       </vxe-column>
 
       <!-- 数据表格列 - 电子邮件 -->
-      <vxe-column field="email" :title="$t('tableRow.email')" ></vxe-column>
+      <vxe-column field="email" :title="$t('tableRow.email')" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 是否允许申请 -->
-      <vxe-column field="userDef15" :title="$t('tableRow.userDef15')" :visible="false" ></vxe-column>
+      <vxe-column field="userDef15" :title="$t('tableRow.userDef15')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 入职日期 -->
-      <vxe-column field="joinDate" :title="$t('tableRow.joinDate')" :visible="false" ></vxe-column>
+      <vxe-column field="joinDate" :title="$t('tableRow.joinDate')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 离职日期 -->
-      <vxe-column field="fireDate" :title="$t('tableRow.fireDate')" :visible="false" ></vxe-column>
+      <vxe-column field="fireDate" :title="$t('tableRow.fireDate')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 参加工作日期 -->
-      <vxe-column field="goWorkDate" :title="$t('tableRow.goWorkDate')" :visible="false" ></vxe-column>
+      <vxe-column field="goWorkDate" :title="$t('tableRow.goWorkDate')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 开始服务日期 -->
-      <vxe-column field="dateZzrq" :title="$t('tableRow.dateZzrq')" :visible="false" ></vxe-column>
+      <vxe-column field="dateZzrq" :title="$t('tableRow.dateZzrq')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 成本中心 -->
-      <vxe-column field="costCenter" :title="$t('tableRow.costCenter')" :visible="false" ></vxe-column>
+      <vxe-column field="costCenter" :title="$t('tableRow.costCenter')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 劳务公司 -->
-      <vxe-column field="userDef1" :title="$t('tableRow.userDef1')" :visible="false" ></vxe-column>
+      <vxe-column field="userDef1" :title="$t('tableRow.userDef1')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 是否考勤 -->
-      <vxe-column field="kqRpt" :title="$t('tableRow.kqRpt')" width="80">
+      <vxe-column field="kqRpt" :title="$t('tableRow.kqRpt')" :min-width="100">
         <template #default="{ row }">
           <!-- 否 -->
           <div v-if="row.kqRpt === 0 ">
@@ -274,16 +272,16 @@
         </template></vxe-column>
 
       <!-- 数据表格列 - 考勤代码 -->
-      <vxe-column field="sruleCode" :title="$t('tableRow.sruleCode')" :visible="false" ></vxe-column>
+      <vxe-column field="sruleCode" :title="$t('tableRow.sruleCode')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 考勤名字 -->
-      <vxe-column field="sruleName" :title="$t('tableRow.sruleName')" ></vxe-column>
+      <vxe-column field="sruleName" :title="$t('tableRow.sruleName')" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 离职类型 -->
-      <vxe-column field="leaveType" :title="$t('tableRow.leaveType')" :visible="false" ></vxe-column>
+      <vxe-column field="leaveType" :title="$t('tableRow.leaveType')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 离职原因 -->
-      <vxe-column field="reason" :title="$t('tableRow.reason')" :visible="false" ></vxe-column>
+      <vxe-column field="reason" :title="$t('tableRow.reason')" :visible="false" :min-width="100"></vxe-column>
 
     </vxe-table>
 

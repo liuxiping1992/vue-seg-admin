@@ -55,7 +55,7 @@ methods: {
 
 
     /* 关闭弹窗的回调 */
-    handleChangeOK(isSaveOk){ debugger
+    handleChangeOK(isSaveOk){ 
         if(isSaveOk) {
             this.$message.success("关闭弹窗的回调"+isSaveOk,2);
             this.searchEvent(); //搜索事件

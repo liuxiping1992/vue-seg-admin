@@ -2,6 +2,7 @@ import {hasAuthority} from '@/utils/authority-utils'
 import {loginIgnore} from '@/router/index'
 import {checkAuthorization} from '@/utils/request'
 import NProgress from 'nprogress'
+import { deviceType } from "@/utils/device";
 
 NProgress.configure({ showSpinner: false })
 
@@ -27,13 +28,30 @@ const progressStart = (to, from, next) => {
  * @param options
  */
 const loginGuard = (to, from, next, options) => {
-  const {message} = options
-  if (!loginIgnore.includes(to) && !checkAuthorization()) {
-    message.warning('登录已失效，请重新登录')
-    next({path: '/login'})
-  } else {
-    next()
-  }
+    const { message } = options
+    const isMobile = deviceType.isMobile()
+    const token = checkAuthorization()
+
+    if (to.path === '/login' && token) {
+        next('/demo')
+        return
+    }
+
+    if ((to.path === '/mobile/login' || to.path === '/mobile/proposal/login') && token) {
+        next('/mobile/proposal/submit')
+        return
+    }
+
+    if (!loginIgnore.includes(to) && !checkAuthorization()) {
+        // 保存用户想要访问的URL（完整URL，包括查询参数）
+        const fullPath = to.fullPath
+        localStorage.setItem('redirect_url', fullPath)
+
+        message.warning('登录已失效，请重新登录')
+        next({ path: isMobile ? '/mobile/login' : '/login' })
+    } else {
+        next()
+    }
 }
 
 /**

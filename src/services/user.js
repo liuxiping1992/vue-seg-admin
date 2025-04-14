@@ -1,4 +1,4 @@
-import {LOGIN, ROUTES} from '@/services/api'
+import {LDAP_WTS_SERVICE_URL, LOGIN, ROUTES} from '@/services/api'
 import {request, METHOD, removeAuthorization} from '@/utils/request'
 
 /**
@@ -7,9 +7,15 @@ import {request, METHOD, removeAuthorization} from '@/utils/request'
  * @param password 账户密码
  * @returns {Promise<AxiosResponse<T>>}
  */
+// export async function login(name, password) {
+//   return request(LOGIN, METHOD.POST, {
+//     name: name,
+//     password: password
+//   })
+// }
 export async function login(name, password) {
-  return request(LOGIN, METHOD.POST, {
-    name: name,
+  return request(LDAP_WTS_SERVICE_URL + '/ntwtsService/integration/login', METHOD.POST, {
+    userName: name,
     password: password
   })
 }

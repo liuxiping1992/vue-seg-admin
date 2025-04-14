@@ -54,13 +54,13 @@
       <!-- 路由信息 -->
       <vxe-colgroup :title="$t('tableRow.routerInfo')" >
         <!-- 路由-->
-        <vxe-column field="router" :title="$t('tableRow.router')" tree-node></vxe-column>
+        <vxe-column field="router" :title="$t('tableRow.router')" tree-node :min-width="100"></vxe-column>
         <!-- 菜单中文名称 -->
-        <vxe-column field="name" :title="$t('tableRow.name')" ></vxe-column>
+        <vxe-column field="name" :title="$t('tableRow.name')" :min-width="100"></vxe-column>
         <!-- 排序-->
-        <vxe-column field="sort" :title="$t('tableRow.sort')" align="center" width="80" ></vxe-column>
+        <vxe-column field="sort" :title="$t('tableRow.sort')" align="center" :min-width="80"></vxe-column>
         <!-- 类型-->
-        <vxe-column field="type" :title="$t('tableRow.type')" align="center" width="80" >
+        <vxe-column field="type" :title="$t('tableRow.type')" align="center" :min-width="80">
           <template #default="{ row }">
             <!-- 菜单 -->
             <div v-if="row.type === 0 && row.parentId === '0' ">
@@ -81,26 +81,26 @@
           </template>
         </vxe-column>
         <!-- URL链接地址 -->
-        <vxe-column field="path" :title="$t('tableRow.path')"></vxe-column>
+        <vxe-column field="path" :title="$t('tableRow.path')" :min-width="100"></vxe-column>
         <!-- 菜单图标样式 -->
-        <vxe-column field="icon" :title="$t('tableRow.icon')" :visible="false" ></vxe-column>
+        <vxe-column field="icon" :title="$t('tableRow.icon')" :visible="false" :min-width="100"></vxe-column>
         <!-- 权限许可 -->
-        <vxe-column field="permission" :title="$t('tableRow.permission')">
+        <vxe-column field="permission" :title="$t('tableRow.permission')" :min-width="100">
         </vxe-column>
         <!-- 忽略此路由 -->
-        <vxe-column field="invisible" :title="$t('tableRow.invisible')" align="center" width="100">
+        <vxe-column field="invisible" :title="$t('tableRow.invisible')" align="center" :min-width="100">
           <template #default="{ row }">
             <vxe-switch v-model="row.invisible" open-label="是" close-label="否" disabled ></vxe-switch>
           </template>
         </vxe-column>
       </vxe-colgroup>
       <!-- 描述 -->
-      <vxe-column field="remark" :title="$t('tableRow.remark')" ></vxe-column>
+      <vxe-column field="remark" :title="$t('tableRow.remark')" :min-width="100"></vxe-column>
 
-      <vxe-column field="createTime" :title="$t('tableRow.createTime')" :visible="false" ></vxe-column>
-      <vxe-column field="updateTime" :title="$t('tableRow.updateTime')" :visible="false" ></vxe-column>
+      <vxe-column field="createTime" :title="$t('tableRow.createTime')" :visible="false" :min-width="100"></vxe-column>
+      <vxe-column field="updateTime" :title="$t('tableRow.updateTime')" :visible="false" :min-width="100"></vxe-column>
 
-      <vxe-column title="操作" width="400">
+      <vxe-column title="操作" :min-width="400">
         <template #default="{ row }">
 
           <!-- 菜单 -->

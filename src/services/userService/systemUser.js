@@ -22,7 +22,7 @@ export async function login(name, password) {
  * 退出登录
  */
 export function logout() {
-  request(USER_SERVICE_URL + '/userService/systemUser/logout', METHOD.GET)
+  return request(USER_SERVICE_URL + '/userService/systemUser/logout', METHOD.GET)
     .then((res) => {
       if (res.code === 200) {
         localStorage.removeItem(process.env.VUE_APP_USER_KEY)

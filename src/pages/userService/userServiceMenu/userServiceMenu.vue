@@ -6,9 +6,9 @@
       :avatar="avatar"
       :linkList="linkList"
   >
-    <a-row :gutter="[16, 16]">
+    <a-row :gutter="[{ xl: 16, lg: 16, md: 8, sm: 0, xs: 0 },16]" >
       <!-- 用户基础数据 -->
-      <a-col :span="6">
+      <a-col :xxl="6" :xl="8" :lg="12" :md="12" :sm="24" :xs="24">
         <a-card :hoverable="true" @click="userBaseEdit" class="cursor" style="min-height: 150px" >
           <a-card-meta>
             <div class="card-meta-title" slot="title">
@@ -23,7 +23,7 @@
       </a-col>
 
       <!-- 角色基础数据 -->
-      <a-col :span="6">
+      <a-col :xxl="6" :xl="8" :lg="12" :md="12" :sm="24" :xs="24">
         <a-card :hoverable="true" @click="roleBaseEdit" class="cursor" style="min-height: 150px" >
           <a-card-meta>
             <div class="card-meta-title" slot="title">
@@ -38,7 +38,7 @@
       </a-col>
 
       <!-- 权限基础数据 -->
-      <a-col :span="6">
+      <a-col :xxl="6" :xl="8" :lg="12" :md="12" :sm="24" :xs="24">
         <a-card :hoverable="true" @click="permissionBaseEdit" class="cursor" style="min-height: 150px" >
           <a-card-meta>
             <div class="card-meta-title" slot="title">
@@ -53,7 +53,7 @@
       </a-col>
 
       <!-- 劳勤系统用户信息 -->
-      <a-col :span="6">
+      <a-col :xxl="6" :xl="8" :lg="12" :md="12" :sm="24" :xs="24">
         <a-card :hoverable="true" @click="wtsUserBaseInfo" class="cursor" style="min-height: 150px" >
           <a-card-meta>
             <div class="card-meta-title" slot="title">

@@ -50,15 +50,19 @@ export default {
     user:{
       handler(newVal, oldVal) {
         console.log(newVal, oldVal);
-        if( newVal == null ){
+        if(newVal == null){
           this.errHandleChange();
-        }else{
-          this.loadRoleTable(); // 加载 角色 数据表格模板
-          setTimeout(() => {
-            this.loadRoleTableCheckbox(this.user.id);
-          }, 200);
-
-          console.log(newVal);
+        } else {
+          // 优化异步加载时序，使用Promise链式调用
+          this.loadRoleTable()
+            .then(() => {
+              // 基础表格加载完成后再加载角色
+              return this.loadRoleTableCheckbox(this.user.id);
+            })
+            .catch(err => {
+              console.error('加载角色数据失败', err);
+              this.errHandleChange();
+            });
         }
       },
       deep: true,
@@ -121,59 +125,106 @@ export default {
     /* 获得数据清单 */
     loadRoleTable() {
       this.roleInfoLoading = true;
-      findAll()
+      return findAll() // 返回Promise以便链式调用
         .then((res) => {
           this.tableData = res.data;
+          this.roleInfoLoading = false;
           VXETable.modal.message({
             status: "success",
             content: this.$t("msg.loadRoleTable"),
           });
+          return res; // 返回结果以便链式调用
         })
         .catch((reason) => {
-          reason !== undefined
-              ? (this.roleInfoLoading = false)
-              : (this.roleInfoLoading = false);
+          this.roleInfoLoading = false;
+          console.error('加载角色表格失败', reason);
+          VXETable.modal.message({
+            status: "error",
+            content: "加载角色表格失败！",
+          });
+          throw reason; // 抛出错误以便链式调用
         });
     },
 
 
     loadRoleTableCheckbox(id){
-
-      getUserRoleByUserId(id)
+      this.roleInfoLoading = true;
+      // 返回Promise以便链式调用
+      return getUserRoleByUserId(id)
         .then((res) => {
-          this.roleInfoLoading = true;
+          if (!res.data || !Array.isArray(res.data)) {
+            console.error('获取用户角色数据为空或格式不正确');
+            this.roleInfoLoading = false;
+            VXETable.modal.message({
+              status: "warning",
+              content: "用户角色数据为空！",
+            });
+            return res;
+          }
 
-          let getID = XEUtils.property('id')
-          let tableData = this.tableData;
-          let returnData = res.data;
-          let checkBoxData = [];
-          XEUtils.arrayEach(returnData, (item) => {
-            let returnDataId = getID(item);
-            XEUtils.arrayEach(tableData, (item) => {
-              let tableDataId = getID(item);
-              if( tableDataId === returnDataId ){
-                checkBoxData.push(item)
-              }
-            })
-          })
-          this.setCheckbox(checkBoxData);
-          VXETable.modal.message({
-            status: "success",
-            content: this.$t("msg.loadCheckbox"),
+          // 使用nextTick确保表格已完全渲染
+          this.$nextTick(() => {
+            try {
+              let getID = XEUtils.property('id');
+              let tableData = this.tableData;
+              let returnData = res.data;
+              let checkBoxData = [];
+
+              // 优化查找匹配角色的逻辑
+              // 创建一个映射表以提高查找效率
+              const returnDataMap = {};
+              returnData.forEach(item => {
+                returnDataMap[getID(item)] = true;
+              });
+
+              // 过滤表格数据找到匹配的角色
+              checkBoxData = tableData.filter(item => {
+                return returnDataMap[getID(item)];
+              });
+
+              this.setCheckbox(checkBoxData);
+              VXETable.modal.message({
+                status: "success",
+                content: this.$t("msg.loadCheckbox"),
+              });
+            } catch (error) {
+              console.error('设置角色勾选状态失败', error);
+              VXETable.modal.message({
+                status: "error",
+                content: "设置角色勾选状态失败！",
+              });
+            } finally {
+              this.roleInfoLoading = false;
+            }
           });
-          this.roleInfoLoading = false;
+
+          return res;
         })
         .catch((reason) => {
-          reason !== undefined
-              ? (this.roleInfoLoading = false)
-              : (this.roleInfoLoading = false);
+          this.roleInfoLoading = false;
+          console.error('获取用户角色失败', reason);
+          VXETable.modal.message({
+            status: "error",
+            content: "获取用户角色失败！",
+          });
+          throw reason;
         });
     },
 
     setCheckbox(checked) {
-      const $table = this.$refs.roleInfoTable;
-      $table.setCheckboxRow(checked, true); // 设置勾选的数据
-      $table.updateData();
+      if (!checked || !Array.isArray(checked) || checked.length === 0) {
+        console.info('没有角色需要勾选');
+        return;
+      }
+
+      try {
+        const $table = this.$refs.roleInfoTable;
+        $table.setCheckboxRow(checked, true); // 设置勾选的数据
+        $table.updateData();
+      } catch (err) {
+        console.error('设置角色勾选失败', err);
+        throw err;
+      }
     },
 
 

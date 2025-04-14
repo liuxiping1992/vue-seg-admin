@@ -1,27 +1,57 @@
 <!DOCTYPE html>
 <html lang="en" class="beauty-scroll">
-  <head>
+
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <link rel="icon" href="<%= BASE_URL %>seglogo.ico">
-    <title><%= process.env.VUE_APP_NAME %></title>
-    <!-- require cdn assets css -->
-    <% for (var i in htmlWebpackPlugin.options.cdn && htmlWebpackPlugin.options.cdn.css) { %>
-      <link rel="stylesheet" href="<%= htmlWebpackPlugin.options.cdn.css[i] %>" />
-    <% } %>
-  </head>
-  <body>
+    <!-- 添加版本号和缓存控制 -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <% if (htmlWebpackPlugin.options.version) { %>
+        <meta name="app-version" content="<%= htmlWebpackPlugin.options.version %>">
+        <% } %>
+            <link rel="icon" href="<%= BASE_URL %>seglogo.ico">
+            <title>
+                <%= process.env.VUE_APP_NAME %>
+            </title>
+            <!-- require cdn assets css -->
+            <% for (var i in htmlWebpackPlugin.options.cdn && htmlWebpackPlugin.options.cdn.css) { %>
+                <link rel="stylesheet" href="<%= htmlWebpackPlugin.options.cdn.css[i] %>" />
+                <% } %>
+</head>
+
+<body>
     <noscript>
       <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
     </noscript>
     <div id="popContainer" class="beauty-scroll" style="height: 100vh; overflow-y: scroll">
-      <div id="app"></div>
+        <div id="app"></div>
     </div>
     <!-- require cdn assets js -->
     <% for (var i in htmlWebpackPlugin.options.cdn && htmlWebpackPlugin.options.cdn.js) { %>
-      <script type="text/javascript" src="<%= htmlWebpackPlugin.options.cdn.js[i] %>"></script>
-    <% } %>
-    <!-- built files will be auto injected -->
-  </body>
+        <script type="text/javascript" src="<%= htmlWebpackPlugin.options.cdn.js[i] %>"></script>
+        <% } %>
+            <!-- built files will be auto injected -->
+            <script>
+                // 在页面加载时检查版本并强制刷新
+                (function() {
+                    // 存储在localStorage中的版本号
+                    var storedVersion = localStorage.getItem('app_version');
+                    // 当前版本号
+                    var currentVersion = '<%= htmlWebpackPlugin.options.version %>' || Date.now();
+
+                    // 如果不存在已存储的版本号或版本号不一致，则更新版本号并刷新页面
+                    if (!storedVersion || storedVersion !== currentVersion) {
+                        localStorage.setItem('app_version', currentVersion);
+                        // 如果不是首次加载，则刷新页面
+                        if (storedVersion) {
+                            window.location.reload(true);
+                        }
+                    }
+                })();
+            </script>
+</body>
+
 </html>

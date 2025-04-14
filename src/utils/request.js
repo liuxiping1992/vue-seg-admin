@@ -21,7 +21,8 @@ const AUTH_TYPE = {
 const METHOD = {
   GET: 'get',
   POST: 'post',
-  DELETE: 'delete'
+  DELETE: 'delete',
+  PUT: 'put'
 }
 
 /**
@@ -39,6 +40,8 @@ async function request(url, method, params, config) {
       return axios.post(url, params, config)
     case METHOD.DELETE:
       return axios.delete(url, { params, ...config })
+    case METHOD.PUT:
+      return axios.put(url, { params, ...config })
     default:
       return axios.get(url, {params, ...config})
   }
@@ -68,6 +71,7 @@ function setAuthorization(auth, authType = AUTH_TYPE.BEARER) {
  * @param authType {AUTH_TYPE} 认证类型
  */
 function removeAuthorization(authType = AUTH_TYPE.BEARER) {
+  localStorage.removeItem(xsrfHeaderName)
   switch (authType) {
     case AUTH_TYPE.BEARER:
       Cookie.remove(xsrfHeaderName)
@@ -168,5 +172,6 @@ export {
   removeAuthorization,
   checkAuthorization,
   loadInterceptors,
-  parseUrlParams
+  parseUrlParams,
+  xsrfHeaderName
 }

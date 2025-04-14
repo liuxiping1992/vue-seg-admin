@@ -59,16 +59,16 @@
       <vxe-column type="seq" title="No." width="60"></vxe-column>
 
       <!-- 数据表格列 - id -->
-      <vxe-column field="id" :title="$t('tableRow.id')" :visible="false"></vxe-column>
+      <vxe-column field="id" :title="$t('tableRow.id')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 用户名 -->
-      <vxe-column field="userName" :title="$t('tableRow.userName')"></vxe-column>
+      <vxe-column field="userName" :title="$t('tableRow.userName')" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 用户工号 -->
-      <vxe-column field="userId" :title="$t('tableRow.userId')"></vxe-column>
+      <vxe-column field="userId" :title="$t('tableRow.userId')" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 用户姓名 -->
-      <vxe-column field="userFullName" :title="$t('tableRow.userFullName')"></vxe-column>
+      <vxe-column field="userFullName" :title="$t('tableRow.userFullName')" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 用户登陆密码
       <vxe-column field="password" :title="$t('tableRow.password')" :edit-render="{}" >
@@ -79,45 +79,45 @@
       -->
 
       <!-- 数据表格列 - 用户邮箱 -->
-      <vxe-column field="email" :title="$t('tableRow.email')"></vxe-column>
+      <vxe-column field="email" :title="$t('tableRow.email')" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 用户联系电话 -->
-      <vxe-column field="phoneNumber" :title="$t('tableRow.phoneNumber')" :visible="false" ></vxe-column>
+      <vxe-column field="phoneNumber" :title="$t('tableRow.phoneNumber')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 用户地址 -->
-      <vxe-column field="address" :title="$t('tableRow.address')" :visible="false" ></vxe-column>
+      <vxe-column field="address" :title="$t('tableRow.address')" :visible="false" :min-width="100"></vxe-column>
 
 
-      <vxe-column field="type" :title="$t('tableRow.type')" width="100" ></vxe-column>
+      <vxe-column field="type" :title="$t('tableRow.type')" width="100" :min-width="100"></vxe-column>
 
-      <vxe-column field="deptCode" :title="$t('tableRow.deptCode')" :visible="false"></vxe-column>
+      <vxe-column field="deptCode" :title="$t('tableRow.deptCode')" :visible="false" :min-width="100"></vxe-column>
 
-      <vxe-column field="deptName" :title="$t('tableRow.deptName')" width="100" ></vxe-column>
+      <vxe-column field="deptName" :title="$t('tableRow.deptName')" width="100" :min-width="100"></vxe-column>
 
-      <vxe-column field="costCenter" :title="$t('tableRow.costCenter')" width="100" ></vxe-column>
+      <vxe-column field="costCenter" :title="$t('tableRow.costCenter')" width="100" :min-width="100"></vxe-column>
 
-      <vxe-column field="zjhm" :title="$t('tableRow.zjhm')" :visible="false"></vxe-column>
+      <vxe-column field="zjhm" :title="$t('tableRow.zjhm')" :visible="false" :min-width="100"></vxe-column>
 
-      <vxe-column field="leibie" :title="$t('tableRow.leibie')" width="100" ></vxe-column>
+      <vxe-column field="leibie" :title="$t('tableRow.leibie')" width="100" :min-width="100"></vxe-column>
 
-      <vxe-column field="joinDate" :title="$t('tableRow.joinDate')" width="110" ></vxe-column>
+      <vxe-column field="joinDate" :title="$t('tableRow.joinDate')" width="110" :min-width="100"></vxe-column>
 
 
 
       <!-- 数据表格列 - 状态：0 正常(默认) 1 已删除 其他数字 其他状态 -->
-      <vxe-column field="status" :title="$t('tableRow.status')" width="100" >
+      <vxe-column field="status" :title="$t('tableRow.status')" width="100" :min-width="100" >
         <template #default="{ row }">
           <span>{{ formatType(row.status) }}</span>
         </template>
       </vxe-column>
 
       <!-- 数据表格列 - 用户创建时间 -->
-      <vxe-column field="createTime" :title="$t('tableRow.createTime')" :visible="false" ></vxe-column>
+      <vxe-column field="createTime" :title="$t('tableRow.createTime')" :visible="false" :min-width="100"></vxe-column>
       <!-- 数据表格列 - 用户修改时间 -->
-      <vxe-column field="updateTime" :title="$t('tableRow.updateTime')" :visible="false" ></vxe-column>
+      <vxe-column field="updateTime" :title="$t('tableRow.updateTime')" :visible="false" :min-width="100"></vxe-column>
 
       <!-- 数据表格列 - 操作 -->
-      <vxe-column :title="$t('operation.operation')" width="450" show-overflow align="center">
+      <vxe-column :title="$t('operation.operation')" width="450" show-overflow align="center" :min-width="100">
         <template #default="{ row }">
 
           <a-space size="middle">
@@ -155,7 +155,7 @@
     </vxe-pager>
   </div>
 </template>
-  
+
   <script>
 import {MyIcon} from '@/utils/icon-ant';
 import { mapState } from "vuex";
@@ -447,8 +447,8 @@ export default {
   },
 };
 </script>
-  
-  
+
+
   <style scoped lang="less">
 /* 导入样式 */
 @import "index";

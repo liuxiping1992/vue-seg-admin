@@ -37,8 +37,13 @@ export default {
   },
   methods: {
     logout() {
-      logout()
-      this.$router.push('/login')
+      logout().then(()=>{
+        console.log('logout')
+        this.$router.push('/login')
+      }).catch(err=>{
+        this.$router.push('/login')
+      })
+
     },
     goPersonalCenter(){
       this.$router.push({ name: "personalCenter" });

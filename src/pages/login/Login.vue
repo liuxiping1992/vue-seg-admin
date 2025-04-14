@@ -124,7 +124,18 @@ export default {
         loadRoutesAddRoot(loginRes.data.routesTree);
         /* 4-2. 弹窗提示成功 */
         this.$message.success(loginRes.msg, 3)
-        this.autoGoPages(systemUser);
+        
+        // 检查是否有保存的重定向URL
+        const redirectUrl = localStorage.getItem('redirect_url')
+        if (redirectUrl) {
+          // 清除保存的URL
+          localStorage.removeItem('redirect_url')
+          // 重定向到原始请求的URL
+          this.$router.push(redirectUrl)
+        } else {
+          // 没有重定向URL，使用默认页面
+          this.autoGoPages(systemUser)
+        }
       } else {
         this.error = loginRes.msg
       }
