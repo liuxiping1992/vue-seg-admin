@@ -58,6 +58,7 @@ module.exports = {
 
             /* -- */
             id: 'id',
+            pvbMaterialManagement: 'PVB Material Management',
             pvbCode: 'pvbCode',
             material: 'material',
             upBomTime: 'upBomTime',
@@ -124,6 +125,7 @@ module.exports = {
 
             /* -- */
             id: 'id',
+            pvbMaterialManagement: 'PVB中的总成号管理',
             pvbCode: 'PVB代码',
             material: '产品总成号码',
             upBomTime: '同步BOM时间',

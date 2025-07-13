@@ -1,6 +1,16 @@
 <template>
   <div :style="`min-height: ${pageMinHeight}px`">
-    <back-router/>
+    <!-- SEG企业风格主容器卡片 -->
+    <el-card class="box-card">
+      <!-- 卡片头部：标题和返回按钮 -->
+      <div slot="header" class="clearfix">
+        <!-- 返回按钮 -->
+        <a-button shape="round" size="small" @click="onBackRouter" icon="double-left">{{$t('back')}}</a-button>
+        <!-- 页面标题 -->
+        <span class="box-card-title">{{$t('availabilityStaticMaterial')}}</span>
+        <!-- 占位元素保持布局平衡 -->
+        <div style="width: 80px;"></div>
+      </div>
 
     <a-spin :spinning="spinning" :tip="$ta('load|search|lineCode|material|data|.  |please|wait|...')" >
       <vxe-toolbar perfect :refresh="{ query: reload }" export custom >
@@ -27,7 +37,7 @@
             <vxe-input size="mini" v-model="tablePage.params.material" :placeholder="$ta('please|input|material')" clearable></vxe-input>
 
             <!--过滤搜索按钮 -->
-            <a-button size="small" type="text"  @click="searchEvent" >
+            <a-button size="small" type="text" class="search-btn" @click="searchEvent" >
               <my-icon type="segicon-chaxun"/>{{$t('search')}}
             </a-button>
           </a-space>
@@ -37,7 +47,7 @@
         <template #tools>
           <a-space size="middle" style="margin-right: 12px;" >
             <!--保存按钮 -->
-            <a-button size="small" type="text"  @click="saveEvent" >
+            <a-button size="small" type="text" class="save-btn" @click="saveEvent" >
               <my-icon type="segicon-icon_baocun"/>{{$t('save')}}
             </a-button>
           </a-space>
@@ -106,7 +116,7 @@
       >
       </vxe-pager>
     </a-spin>
-
+    </el-card>
   </div>
 </template>
 
@@ -115,7 +125,6 @@
 
 import {MyIcon} from '@/utils/icon-ant';
 import VXETable from "vxe-table";
-import backRouter from '@/components/seg/backRouter'
 import {findAvailabilityStaticMaterialPage} from "@/services/callMaterialService/generalManage.js";
 import {getLineCodeMaterialLableVO} from "@/services/callMaterialService/basePvbInfo";
 import {saveOrUpdateList} from "@/services/callMaterialService/filterBomData";
@@ -125,7 +134,7 @@ import XEUtils from "xe-utils";
 export default {
   name: "availabilityStaticMaterial",
   i18n: require("./i18n"),
-  components: {MyIcon,backRouter},
+  components: {MyIcon},
 
   /* 权限校验注入设置 */
   authorize: {
@@ -167,6 +176,10 @@ export default {
 
   /* 方法集合 */
   methods: {
+    /* 返回上一页 */
+    onBackRouter() {
+      this.$router.go(-1);
+    },
 
     /* 格式化显示 active 字段 */
     formatActive (value) {
@@ -249,11 +262,14 @@ export default {
     rowStyle ({ row}) {
       const _active = XEUtils.get(row, 'active');
       const _kanbanCount = XEUtils.get(row, 'kanbanCount');
-      if(_active === 1 || _kanbanCount === 0 ){
-        return {backgroundColor: '#7C8B9C',color: '#ffffff'}
-      }else if(_active === 0 && _kanbanCount > 0 ){
-        return {backgroundColor: '#009164',color: '#ffffff'}
+      if(_active === 1) {
+        return 'row-call-disabled'; // 不叫料状态
+      } else if(_kanbanCount === 0) {
+        return 'row-no-kanban'; // 无看板信息
+      } else if(_active === 0 && _kanbanCount > 0) {
+        return 'row-call-active'; // 叫料状态
       }
+      return ''; // 默认样式
     },
 
     /* 操作表头 保存按钮 */
@@ -305,5 +321,5 @@ export default {
 
 
 <style scoped lang="less">
-
+@import "./index.less";
 </style>

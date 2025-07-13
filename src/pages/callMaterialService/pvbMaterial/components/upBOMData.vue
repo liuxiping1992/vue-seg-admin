@@ -5,31 +5,45 @@
         :title="this.title"
         :footer="null"
         resize
-        width="500"
+        width="600"
         @cancel="handleCancel"
     >
-      <h1>表格样式请按照下面模板</h1>
-      <vxe-table
-          border
-          size="mini"
-          show-header-overflow
-          show-overflow
-          :row-config="{isHover: true}"
-          :data=tempData>
-        <vxe-column field="material" title="material"></vxe-column>
-        <vxe-column field="component" title="component"></vxe-column>
-        <vxe-column field="units" title="units"></vxe-column>
-        <vxe-column field="quantity" title="quantity"></vxe-column>
-      </vxe-table>
-      <br/>
-      <h1>上传文件信息</h1>
-      <detail-list size="small" :col="1" style="max-width: 1000px">
-        <detail-list-item :term="$t('fileName')">{{this.material.fileName}}</detail-list-item>
-        <detail-list-item :term="$t('fileSize')">{{this.material.fileSize}}</detail-list-item>
-      </detail-list>
-      <br/>
-      <vxe-button :disabled=" this.material.file != undefined " @click="drawingSelect">{{this.$t('drawingSelect')}}</vxe-button>
-      <vxe-button :disabled=" this.material.fileName == undefined " @click="uploadFile" :loading="loading">{{this.$t('uploadFile')}}</vxe-button>
+      <el-card class="upload-card">
+        <div slot="header" class="card-header">
+          <span class="card-title">{{$t('tableStyleTemplate')}}</span>
+        </div>
+        <vxe-table
+            border
+            size="mini"
+            show-header-overflow
+            show-overflow
+            :row-config="{isHover: true}"
+            :data=tempData>
+          <vxe-column field="material" title="material"></vxe-column>
+          <vxe-column field="component" title="component"></vxe-column>
+          <vxe-column field="units" title="units"></vxe-column>
+          <vxe-column field="quantity" title="quantity"></vxe-column>
+        </vxe-table>
+      </el-card>
+      
+      <el-card class="upload-card" style="margin-top: 16px;">
+        <div slot="header" class="card-header">
+          <span class="card-title">{{$t('uploadFileInfo')}}</span>
+        </div>
+        <detail-list size="small" :col="1" style="max-width: 1000px">
+          <detail-list-item :term="$t('fileName')">{{this.material.fileName}}</detail-list-item>
+          <detail-list-item :term="$t('fileSize')">{{this.material.fileSize}}</detail-list-item>
+        </detail-list>
+        
+        <div class="upload-actions" style="margin-top: 16px;">
+          <a-button type="primary" :disabled=" this.material.file != undefined " @click="drawingSelect" icon="file-add">
+            {{this.$t('drawingSelect')}}
+          </a-button>
+          <a-button type="primary" :disabled=" this.material.fileName == undefined " @click="uploadFile" :loading="loading" icon="upload" style="margin-left: 8px;">
+            {{this.$t('uploadFile')}}
+          </a-button>
+        </div>
+      </el-card>
     </vxe-modal>
   </div>
 </template>
@@ -43,6 +57,7 @@ const DetailListItem = DetailList.Item
 import {importBOM} from "@/services/callMaterialService/pvbMaterial";
 export default {
   name: "upBOMData",
+  i18n: require("./i18n-upBOMData"),
   components:{DetailListItem,  DetailList},
 
   data () {
@@ -80,7 +95,7 @@ export default {
       XEUtils.clear(this.data, undefined);
       XEUtils.clear(this.material, undefined);
       if( !StrUtil.isBlank(_id) && !StrUtil.isBlank(_material) && !StrUtil.isBlank(_pvbCode)){
-        this.title = _material + '   upload BOM';
+        this.title = _material + '   ' + this.$t('uploadBOMTitle');
         this.visible = true;
         XEUtils.destructuring(this.data, data);
       }
@@ -149,38 +164,6 @@ export default {
 }
 </script>
 
-<style lang="less" scoped>
-
-
-
-
-.card-meta-title {
-  margin-bottom: 3px;
-  font-size: 20px;
-  color: #000000;
-  font-weight: 550;
-}
-
-.card-extra-img {
-  position:absolute;
-  right:10px;
-  top:10px;
-  height: 100px;
-  width: 100px;
-}
-
-.descriptions-item-label {
-  font-weight: 550;
-}
-.descriptions-button {
-  margin-top: 10px;
-  width: 100%;
-}
-
-.spin-content {
-  text-align: center;
-  border-radius: 4px;
-  padding: 30px 50px;
-  margin: 20px 0;
-}
+<style scoped lang="less">
+@import "./upBOMData.less";
 </style>

@@ -1,48 +1,54 @@
 <template>
   <div :style="`min-height: ${pageMinHeight}px`">
-    <back-router/>
+    <el-card class="box-card">
+      <div slot="header" class="clearfix">
+        <a-button shape="round" size="small" @click="onBackRouter" icon="double-left">
+            {{$t('back')}}
+        </a-button>
+        <span class="box-card-title">{{ $t('productionBOMCallMaterial') }}</span>
+      </div>
+      <div class="table-container">
+        <vxe-toolbar perfect :refresh="{ query: reload }" export custom >
+          <!-- 左侧按钮列表 -->
+          <template #buttons >
+            <a-space size="middle" style="margin-left: 12px;">
 
-    <vxe-toolbar perfect :refresh="{ query: reload }" export custom >
-      <!-- 左侧按钮列表 -->
-      <template #buttons >
-        <a-space size="middle" style="margin-left: 12px;">
+              <!--搜索区 -->
+              <!-- 工厂代码 -->
+              <vxe-input size="mini" v-model="tablePage.params.plant" :placeholder="$ta('please|input|plant')" clearable></vxe-input>
+              <!-- 产品总成号码 -->
+              <vxe-input size="mini" v-model="tablePage.params.material" :placeholder="$ta('please|input|material')" clearable></vxe-input>
+              <!-- 零件号码 -->
+              <vxe-input size="mini" v-model="tablePage.params.component" :placeholder="$ta('please|input|component')" clearable></vxe-input>
 
-          <!--搜索区 -->
-          <!-- 工厂代码 -->
-          <vxe-input size="mini" v-model="tablePage.params.plant" :placeholder="$ta('please|input|plant')" clearable></vxe-input>
-          <!-- 产品总成号码 -->
-          <vxe-input size="mini" v-model="tablePage.params.material" :placeholder="$ta('please|input|material')" clearable></vxe-input>
-          <!-- 零件号码 -->
-          <vxe-input size="mini" v-model="tablePage.params.component" :placeholder="$ta('please|input|component')" clearable></vxe-input>
+              <!--过滤搜索按钮 -->
+              <a-button size="small" type="text" class="search-btn" @click="searchEvent" >
+                <my-icon type="segicon-chaxun"/>{{$t('search')}}
+              </a-button>
+            </a-space>
+          </template>
 
-          <!--过滤搜索按钮 -->
-          <a-button size="small" type="text"  @click="searchEvent" >
-            <my-icon type="segicon-chaxun"/>{{$t('search')}}
-          </a-button>
-        </a-space>
-      </template>
+          <!-- 右侧按钮列表 -->
+          <template #tools>
+            <a-space size="middle" style="margin-right: 12px;" >
+              <!--快捷操作 -->
+              <el-tooltip class="item" effect="light" :content="$ta('quick|operation|page|call|or|disCall')" placement="top-start">
+                <vxe-button size="mini" transfer class="quick-btn">
+                  <template #default>{{$ta('quick|operation')}}</template>
+                  <template #dropdowns>
+                    <vxe-button type="text" :content="$ta('quick|call')" @click="activeCallEvent"></vxe-button>
+                    <vxe-button type="text" :content="$ta('quick|disCall')" @click="activeDisCallEvent"></vxe-button>
+                  </template>
+                </vxe-button>
+              </el-tooltip>
 
-      <!-- 右侧按钮列表 -->
-      <template #tools>
-        <a-space size="middle" style="margin-right: 12px;" >
-          <!--快捷操作 -->
-          <el-tooltip class="item" effect="light" :content="$ta('quick|operation|page|call|or|disCall')" placement="top-start">
-            <vxe-button size="mini" transfer>
-              <template #default>{{$ta('quick|operation')}}</template>
-              <template #dropdowns>
-                <vxe-button type="text" :content="$ta('quick|call')" @click="activeCallEvent"></vxe-button>
-                <vxe-button type="text" :content="$ta('quick|disCall')" @click="activeDisCallEvent"></vxe-button>
-              </template>
-            </vxe-button>
-          </el-tooltip>
-
-          <!--保存按钮 -->
-          <a-button size="small" type="text"  @click="saveEvent" >
-            <my-icon type="segicon-icon_baocun"/>{{$t('save')}}
-          </a-button>
-        </a-space>
-      </template>
-    </vxe-toolbar>
+              <!--保存按钮 -->
+              <a-button size="small" type="text" class="save-btn" @click="saveEvent" >
+                <my-icon type="segicon-icon_baocun"/>{{$t('save')}}
+              </a-button>
+            </a-space>
+          </template>
+        </vxe-toolbar>
 
     <vxe-table
         border
@@ -94,18 +100,14 @@
         @page-change="handlePageChange"
     >
     </vxe-pager>
-
-
-
+      </div>
+    </el-card>
   </div>
 </template>
 
 <script>
-
-
 import {MyIcon} from '@/utils/icon-ant';
 import VXETable from "vxe-table";
-import backRouter from '@/components/seg/backRouter'
 import {findProductionBOMCallMaterialPage} from "@/services/callMaterialService/generalManage.js";
 import {saveOrUpdateList} from "@/services/callMaterialService/filterBomData";
 import {mapState} from "vuex";
@@ -114,7 +116,7 @@ import XEUtils from "xe-utils";
 export default {
   name: "productionBOMCallMaterial",
   i18n: require("./i18n"),
-  components: {MyIcon,backRouter},
+  components: {MyIcon},
 
   /* 权限校验注入设置 */
   authorize: {
@@ -151,6 +153,11 @@ export default {
 
   /* 方法集合 */
   methods: {
+
+    /* 返回上一页 */
+    onBackRouter() {
+      this.$router.go(-1)
+    },
 
     /* 格式化显示 active 字段 */
     formatActive (value) {
@@ -275,6 +282,6 @@ export default {
 </script>
 
 
-<style scoped lang="less">
-
+<style lang="less" scoped>
+@import './index.less';
 </style>

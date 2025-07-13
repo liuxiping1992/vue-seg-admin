@@ -1,22 +1,28 @@
 <template>
 	<div :style="`min-height: ${pageMinHeight}px`">
-		<back-router/>
+		<el-card class="box-card">
+			<div slot="header" class="clearfix">
+				<a-button shape="round" size="small" @click="onBackRouter" icon="double-left">
+					{{$t('back')}}
+				</a-button>
+				<span class="box-card-title">{{ $t('componentUseCountManagement') }}</span>
+			</div>
 
-		<vxe-toolbar perfect :refresh="{ query: reload }" export custom >
+			<vxe-toolbar perfect :refresh="{ query: reload }" export custom >
 			<!-- 左侧按钮列表 -->
 			<template #buttons >
 				<a-space size="middle" style="margin-left: 12px;">
 
 					<!--搜索区 -->
 					<!-- 产线 -->
-          <vxe-select v-model="tablePage.params.lineCode" :placeholder="$ta('please|select|lineCode')" filterable transfer style="max-width: 150px">
+          <vxe-select v-model="tablePage.params.lineCode" :placeholder="$ta('please|select|lineCode')" filterable transfer >
             <vxe-option v-for="item in lineCodeOptions" :key="item.value" :value="item.value" :label="item.label"></vxe-option>
           </vxe-select>
 					<!-- 零件号码 -->
 					<vxe-input size="mini" v-model="tablePage.params.component" :placeholder="$ta('please|input|component')" clearable></vxe-input>
 					<!--过滤搜索按钮 -->
-					<a-button size="small" type="text"  @click="searchEvent" >
-						<my-icon type="segicon-chaxun"/>{{$t('search')}}
+					<a-button size="small" type="primary" class="search-btn" @click="searchEvent" icon="search">
+						{{ $t('search') }}
 					</a-button>
 				</a-space>
 			</template>
@@ -25,28 +31,29 @@
 			<template #tools>
 				<a-space size="middle" style="margin-right: 12px;" >
           <!--同步SAP数据 -->
-          <a-button size="small" type="text"  @click="getSapRemainCountListEvent" >
-            <my-icon type="segicon-zhihuan"/>{{$t('getSAPData')}}
+          <a-button size="small" type="primary" class="sync-btn" @click="getSapRemainCountListEvent" icon="sync">
+            {{$t('getSAPData')}}
           </a-button>
           <!--保存按钮 -->
-          <a-button size="small" type="text"  @click="saveEvent" >
-            <my-icon type="segicon-icon_baocun"/>{{$t('save')}}
+          <a-button size="small" type="primary" class="save-btn" @click="saveEvent" icon="save">
+            {{$t('save')}}
           </a-button>
           <!--还原按钮 -->
-          <a-button size="small" type="text"  @click="revertEvent" >
-            <my-icon type="segicon-chehuisekuai"/>{{$t('revert')}}
+          <a-button size="small" type="primary" class="revert-btn" @click="revertEvent" icon="undo">
+            {{$t('revert')}}
           </a-button>
 				</a-space>
 			</template>
 		</vxe-toolbar>
 
-		<vxe-table
-				border
-				resizable
-				show-overflow
-				keep-source
-        align="center"
-				ref="xTable"
+			<vxe-table
+					border
+					resizable
+					show-overflow
+					show-header-overflow
+					keep-source
+					align="center"
+					ref="xTable"
 				:print-config="{}"
 				:export-config="{types: ['csv'], modes: ['current']}"
 				:loading="loading"
@@ -79,19 +86,15 @@
 			<vxe-column field="createTime" :title="$t('createTime')" :visible="false"></vxe-column>
 			<!-- 数据表格列 - 更新时间 -->
 			<vxe-column field="updateTime" :title="$t('updateTime')" :visible="false"></vxe-column>
-		</vxe-table>
-
-
-
+			</vxe-table>
+		</el-card>
 	</div>
 </template>
 
 <script>
 
 
-	import {MyIcon} from '@/utils/icon-ant';
 	import VXETable from "vxe-table";
-	import backRouter from '@/components/seg/backRouter'
   import {getLineCodeLablelVOByLoginUserId} from "@/services/callMaterialService/basePvbInfo";
   import {updateSapRemainCountList,updateRemainCountList,findList} from "@/services/callMaterialService/componentUseCount.js";
 	import {mapState} from "vuex";
@@ -100,7 +103,7 @@
 	export default {
 		name: "componentUseCount",
 		i18n: require("./i18n"),
-		components: {MyIcon,backRouter},
+		components: {},
 
 		/* 权限校验注入设置 */
 		authorize: {
@@ -131,6 +134,10 @@
 
 		/* 方法集合 */
 		methods: {
+			/** 返回上一页 **/
+			onBackRouter() {
+				this.$router.back();
+			},
 
       /** 获得产线下拉菜单的数据 */
       getLineCodeOptionsData(){
@@ -269,5 +276,5 @@
 
 
 <style scoped lang="less">
-
+@import "./index.less";
 </style>

@@ -66,6 +66,7 @@ module.exports = {
 
             getSAPData: 'get SAP Data',
             getSAPDataMsg: 'get SAP Data By',
+            componentUseCountManagement: 'Raw Material Consumption Counting Management',
         },
 
         CN: {
@@ -134,6 +135,7 @@ module.exports = {
 
             getSAPData: '同步SAP数据',
             getSAPDataMsg: '同步SAP数据',
+            componentUseCountManagement: '原材料消耗计数管理',
         }
     }
 }

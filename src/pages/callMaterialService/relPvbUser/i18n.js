@@ -54,11 +54,12 @@ module.exports = {
             receive: 'Receive',
 
             /* -- */
-                                    id: 'id',
-                        systemUserId: 'systemUserId',
-                        pvbCode: 'pvbCode',
-                        lineCode: 'lineCode',
-                    },
+            relPvbUserManagement: 'Rel PVB User Management',
+            id: 'id',
+            systemUserId: 'systemUserId',
+            pvbCode: 'pvbCode',
+            lineCode: 'lineCode',
+        },
 
         CN: {
             /* 通用 */
@@ -114,11 +115,12 @@ module.exports = {
             receive: '接受',
 
             /* -- */
-                                    id: 'ID',
-                        systemUserId: '用户服务ID',
-                        pvbCode: 'PVB代码',
-                        lineCode: '产线代码',
-                    }
+            relPvbUserManagement: 'PVB用户配置管理',
+            id: 'ID',
+            systemUserId: '用户服务ID',
+            pvbCode: 'PVB代码',
+            lineCode: '产线代码',
+        }
     }
 }
 

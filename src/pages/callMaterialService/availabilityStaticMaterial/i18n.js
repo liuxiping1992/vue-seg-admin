@@ -55,6 +55,7 @@ module.exports = {
             receive: 'Receive',
 
             /* -- */
+            availabilityStaticMaterial: 'Static Material Effectiveness Management (Method 2)',
             lineCode: 'Line Code',
             material: 'material',
             plant: 'plant',
@@ -62,6 +63,7 @@ module.exports = {
             units: 'units',
             component: 'component',
             filterId: 'filterId',
+            kanbanCount: 'Kanban Count',
             baseKanbanInfoVOs: 'baseKanbanInfoVOs',
 
             call: 'Call',
@@ -123,6 +125,7 @@ module.exports = {
             receive: '接受',
 
             /* -- */
+            availabilityStaticMaterial: '静态物料有效性管理(方式二)',
             lineCode: '产线代码',
             material: '产品总成号码',
             plant: '工厂代码',
@@ -130,6 +133,7 @@ module.exports = {
             units: '单位',
             component: '零件号码',
             filterId: '过滤掉的物料的Id',
+            kanbanCount: '看板数量',
             baseKanbanInfoVOs: '看板信息',
 
             call: '叫料',
