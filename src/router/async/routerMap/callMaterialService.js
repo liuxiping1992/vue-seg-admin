@@ -129,9 +129,7 @@ const routerConfig_callMaterialService = [
         name: '自动叫料服务',
         path: 'callMaterialService',
         authority: null,
-        meta: {
-            invisible: false
-        },
+        meta: { invisible: true },
         children: [
             {
                 router: 'callMaterial_callMaterialServiceMenu',

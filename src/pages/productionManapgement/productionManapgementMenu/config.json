@@ -1,0 +1,179 @@
+{
+  "workorder": {
+    "key": 1,
+    "icon": "file-text",
+    "route": "/workorderService/workorderServiceMenu",
+    "i18nTitle": "workorderSystem.title",
+    "i18nSubtitle": "workorderSystem.subtitle",
+    "items": [
+      {
+        "key": 1,
+        "i18nKey": "workorderSystem.items.planning",
+        "route": null,
+        "permission": null
+      }
+    ]
+  },
+  "traceability": {
+    "key": 2,
+    "icon": "search",
+    "route": "/traceabilityService/traceabilityServiceMenu",
+    "i18nTitle": "traceabilitySystem.title",
+    "i18nSubtitle": "traceabilitySystem.subtitle",
+    "items": [
+      {
+        "key": 1,
+        "i18nKey": "traceabilitySystem.items.planning",
+        "route": null,
+        "permission": null
+      }
+    ]
+  },
+  "batchtraceability": {
+    "key": 3,
+    "icon": "cluster",
+    "route": "/batchTrackingService/batchTrackingServiceMenu",
+    "i18nTitle": "batchTraceabilitySystem.title",
+    "i18nSubtitle": "batchTraceabilitySystem.subtitle",
+    "items": [
+      {
+        "key": 1,
+        "i18nKey": "batchTraceabilitySystem.items.batchTrackingInfoInput",
+        "route": "/batchTrackingService/batchTrackingInfoInput",
+        "permission": null
+      },
+      {
+        "key": 2,
+        "i18nKey": "batchTraceabilitySystem.items.batchTrackingInfoQuery",
+        "route": "/batchTrackingService/batchTrackingInfoQuery",
+        "permission": null
+      },
+      {
+        "key": 3,
+        "i18nKey": "batchTraceabilitySystem.items.operationLog",
+        "route": "/batchTrackingService/batchTracking_operationLog",
+        "permission": null
+      },
+      {
+        "key": 4,
+        "i18nKey": "batchTraceabilitySystem.items.operationLog",
+        "route": "/batchTrackingService/batchTracking_operationLog",
+        "permission": null
+      },
+      {
+        "key": 5,
+        "i18nKey": "batchTraceabilitySystem.items.operationLog",
+        "route": "/batchTrackingService/batchTracking_operationLog",
+        "permission": null
+      }
+    ]
+  },
+  "packaging": {
+    "key": 4,
+    "icon": "inbox",
+    "route": "/packagesService/packagesServiceMenu",
+    "i18nTitle": "packagingSystem.title",
+    "i18nSubtitle": "packagingSystem.subtitle",
+    "items": [
+      {
+        "key": 1,
+        "i18nKey": "packagingSystem.items.packageInOut",
+        "route": "/packagesService/packageInOut",
+        "permission": null
+      },
+      {
+        "key": 2,
+        "i18nKey": "packagingSystem.items.packageSearch",
+        "route": "/packagesService/packageSearch",
+        "permission": null
+      },
+      {
+        "key": 3,
+        "i18nKey": "packagingSystem.items.packageDetail",
+        "route": "/packagesService/packageDetail",
+        "permission": null
+      },
+      {
+        "key": 4,
+        "i18nKey": "packagingSystem.items.operationLog",
+        "route": "/packagesService/operationLog",
+        "permission": null
+      },
+      {
+        "key": 5,
+        "i18nKey": "packagingSystem.items.operationLog",
+        "route": "/packagesService/operationLog",
+        "permission": null
+      }
+    ]
+  },
+  "gauge": {
+    "key": 5,
+    "icon": "setting",
+    "route": "/gaugeService/gaugeServiceMenu",
+    "i18nTitle": "gaugeSystem.title",
+    "i18nSubtitle": "gaugeSystem.subtitle",
+    "items": [
+      {
+        "key": 1,
+        "i18nKey": "gaugeSystem.items.planning",
+        "route": null,
+        "permission": null
+      }
+    ]
+  },
+  "consumable": {
+    "key": 6,
+    "icon": "tool",
+    "route": "/consumableService/consumableServiceMenu",
+    "i18nTitle": "consumableSystem.title",
+    "i18nSubtitle": "consumableSystem.subtitle",
+    "items": [
+      {
+        "key": 1,
+        "i18nKey": "consumableSystem.items.planning",
+        "route": null,
+        "permission": null
+      }
+    ]
+  },
+  "callMaterialService": {
+    "key": 7,
+    "icon": "thunderbolt",
+    "route": "/callMaterialService/callMaterialServiceMenu",
+    "i18nTitle": "callMaterialService.title",
+    "i18nSubtitle": "callMaterialService.subtitle",
+    "items": [
+      {
+        "key": 1,
+        "i18nKey": "callMaterialService.items.startProduction",
+        "route": "/callMaterialService/startProduction",
+        "permission": null
+      },
+      {
+        "key": 2,
+        "i18nKey": "callMaterialService.items.controlBoard",
+        "route": "/callMaterialService/controlBoard",
+        "permission": null
+      },
+      {
+        "key": 3,
+        "i18nKey": "callMaterialService.items.lineMaterialStatus",
+        "route": "/callMaterialService/lineMaterialStatus",
+        "permission": null
+      },
+      {
+        "key": 4,
+        "i18nKey": "callMaterialService.items.analysis",
+        "route": "/callMaterialService/analysis",
+        "permission": null
+      },
+      {
+        "key": 5,
+        "i18nKey": "callMaterialService.items.operationLog",
+        "route": "/callMaterialService/operationLog",
+        "permission": null
+      }
+    ]
+  }
+} 
