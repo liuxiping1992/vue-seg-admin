@@ -1,58 +1,65 @@
 <template>
-	<div :style="`min-height: ${pageMinHeight}px`">
-		<back-router/>
+  <div :style="`min-height: ${pageMinHeight}px`">
+    <el-card class="box-card">
+      <div slot="header" class="clearfix">
+        <a-button shape="round" size="small" @click="onBackRouter" icon="double-left">
+            {{$t('back')}}
+        </a-button>
+        <span class="box-card-title">{{ $t('basePvbInfoManagement') }}</span>
+      </div>
 
-		<vxe-toolbar perfect :refresh="{ query: reload }" import export custom >
-			<!-- 左侧按钮列表 -->
-			<template #buttons >
-				<a-space size="middle" style="margin-left: 12px;">
+      <vxe-toolbar perfect :refresh="{ query: reload }" import export custom>
+        <!-- 左侧按钮列表 -->
+        <template #buttons>
+          <a-space size="middle" style="margin-left: 12px;">
 
-					<!--搜索区 -->
-					<!-- PVB代码 -->
-					<vxe-input size="mini" v-model="tablePage.params.pvbCode" :placeholder="$ta('please|input|pvbCode')" clearable></vxe-input>
-					<!-- 产线代码 -->
-					<vxe-input size="mini" v-model="tablePage.params.lineCode" :placeholder="$ta('please|input|lineCode')" clearable></vxe-input>
-					<!--过滤搜索按钮 -->
-					<a-button size="small" type="text"  @click="searchEvent" >
-						<my-icon type="segicon-chaxun"/>{{$t('search')}}
-					</a-button>
-				</a-space>
-			</template>
+            <!--搜索区 -->
+            <!-- PVB代码 -->
+            <vxe-input size="mini" v-model="tablePage.params.pvbCode" :placeholder="$ta('please|input|pvbCode')" clearable></vxe-input>
+            <!-- 产线代码 -->
+            <vxe-input size="mini" v-model="tablePage.params.lineCode" :placeholder="$ta('please|input|lineCode')" clearable></vxe-input>
+            <!--过滤搜索按钮 -->
+            <a-button size="small" type="primary" class="search-btn" @click="searchEvent" icon="search">
+              {{ $t('search') }}
+            </a-button>
+          </a-space>
+        </template>
 
-			<!-- 右侧按钮列表 -->
-			<template #tools>
-				<a-space size="middle" style="margin-right: 12px;" >
-					<!--新增按钮-->
-					<a-button size="small" type="text"  @click="insertEvent(0)" >
-						<my-icon type="segicon-jia_sekuai"/>{{$t('new')}}
-					</a-button>
-					<!--保存按钮 -->
-					<a-button size="small" type="text"  @click="saveEvent" >
-						<my-icon type="segicon-icon_baocun"/>{{$t('save')}}
-					</a-button>
-					<!--还原按钮 -->
-					<a-button size="small" type="text"  @click="revertEvent" >
-						<my-icon type="segicon-chehuisekuai"/>{{$t('revert')}}
-					</a-button>
-				</a-space>
-			</template>
-		</vxe-toolbar>
+        <!-- 右侧按钮列表 -->
+        <template #tools>
+          <a-space size="middle" style="margin-right: 12px;">
+            <!--新增按钮-->
+            <a-button size="small" type="primary" class="add-btn" @click="insertEvent(0)" icon="plus">
+              {{ $t('new') }}
+            </a-button>
+            <!--保存按钮 -->
+            <a-button size="small" type="primary" class="save-btn" @click="saveEvent" icon="save">
+              {{ $t('save') }}
+            </a-button>
+            <!--还原按钮 -->
+            <a-button size="small" type="primary" class="revert-btn" @click="revertEvent" icon="undo">
+              {{ $t('revert') }}
+            </a-button>
+          </a-space>
+        </template>
+      </vxe-toolbar>
 
-		<vxe-table
-				border
-				resizable
-				show-overflow
-				keep-source
-				ref="xTable"
-				:print-config="{}"
-				:export-config="{types: ['csv'], modes: ['current']}"
-				:import-config="{types:['xlsx'], remote: true, mode:'insert', importMethod: this.importMethod }"
-				:loading="loading"
-				:edit-config="{trigger: 'click', mode: 'cell', showStatus: true}"
-				:row-config="{ isCurrent: true, isHover: true }"
-				:data="tableData"
-				:sort-config="{remote: false, trigger:'cell'}"
-		>
+      <vxe-table
+          border
+          resizable
+          show-overflow
+          show-header-overflow
+          keep-source
+          ref="xTable"
+          :print-config="{}"
+          :export-config="{types: ['csv'], modes: ['current']}"
+          :import-config="{types:['xlsx'], remote: true, mode:'insert', importMethod: this.importMethod }"
+          :loading="loading"
+          :edit-config="{trigger: 'click', mode: 'cell', showStatus: true}"
+          :row-config="{ isCurrent: true, isHover: true }"
+          :data="tableData"
+          :sort-config="{remote: false, trigger:'cell'}"
+      >
 			<!-- 数据表格列 - 排序 -->
 			<vxe-column type="seq" title="No." width="60"></vxe-column>
 			<!-- 数据表格列 - PVB代码 -->
@@ -69,39 +76,35 @@
 					></vxe-input>
 				</template>
 			</vxe-column>
-		</vxe-table>
+      </vxe-table>
 
-		<!-- 分页 -->
-		<vxe-pager
-				:loading="loading"
-				:current-page="tablePage.currentPage"
-				:page-size="tablePage.pageSize"
-				:total="tablePage.totalResult"
-				:page-sizes="[ 1, 2, 10, 20, 100, 1000]"
-				:layouts="[ 'PrevPage', 'JumpNumber', 'NextPage', 'FullJump', 'Sizes', 'Total', ]"
-				@page-change="handlePageChange"
-		>
-		</vxe-pager>
-
-
-
-	</div>
+      <!-- 分页 -->
+      <vxe-pager
+          :loading="loading"
+          :current-page="tablePage.currentPage"
+          :page-size="tablePage.pageSize"
+          :total="tablePage.totalResult"
+          :page-sizes="[ 1, 2, 10, 20, 100, 1000]"
+          :layouts="[ 'PrevPage', 'JumpNumber', 'NextPage', 'FullJump', 'Sizes', 'Total', ]"
+          @page-change="handlePageChange"
+      >
+      </vxe-pager>
+    </el-card>
+  </div>
 </template>
 
 <script>
 
 
-	import {MyIcon} from '@/utils/icon-ant';
-	import VXETable from "vxe-table";
-	import backRouter from '@/components/seg/backRouter'
-	import {findPage, saveOrUpdateList,importExcel} from "@/services/callMaterialService/basePvbInfo.js";
-	import {mapState} from "vuex";
-	import XEUtils from "xe-utils";
+import VXETable from "vxe-table";
+import {findPage, saveOrUpdateList,importExcel} from "@/services/callMaterialService/basePvbInfo.js";
+import {mapState} from "vuex";
+import XEUtils from "xe-utils";
 
-	export default {
-		name: "basePvbInfo",
-		i18n: require("./i18n"),
-		components: {MyIcon,backRouter},
+export default {
+  name: "basePvbInfo",
+  i18n: require("./i18n"),
+  components: {},
 
 		/* 权限校验注入设置 */
 		authorize: {
@@ -132,8 +135,12 @@
 			this.getPage();
 		},
 
-		/* 方法集合 */
-		methods: {
+  /* 方法集合 */
+  methods: {
+    /** 返回上一页 **/
+    onBackRouter() {
+      this.$router.back();
+    },
 			/* 分页设置更改 */
 			handlePageChange({ currentPage, pageSize }) {
 				this.tablePage.currentPage = currentPage;
@@ -279,5 +286,5 @@
 
 
 <style scoped lang="less">
-
+@import "./index.less";
 </style>

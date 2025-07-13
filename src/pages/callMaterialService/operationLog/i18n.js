@@ -54,6 +54,7 @@ module.exports = {
             receive: 'Receive',
 
             /* -- */
+            operationLog: 'Operation Log',
             id: 'id',
             ip: 'ip',
             requestUrl: 'requestUrl',
@@ -120,6 +121,7 @@ module.exports = {
             receive: '接受',
 
             /* -- */
+            operationLog: '操作日志',
             id: '主键ID',
             ip: 'ip地址',
             requestUrl: '请求地址',

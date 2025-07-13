@@ -1,52 +1,59 @@
 <template>
-	<div :style="`min-height: ${pageMinHeight}px`">
-		<back-router/>
+  <div :style="`min-height: ${pageMinHeight}px`">
+    <el-card class="box-card">
+      <div slot="header" class="clearfix">
+        <a-button shape="round" size="small" @click="onBackRouter" icon="double-left">
+            {{$t('back')}}
+        </a-button>
+        <span class="box-card-title">{{ $t('baseKanbanInfoManagement') }}</span>
+      </div>
 
-		<vxe-toolbar perfect :refresh="{ query: reload }" export custom >
-			<!-- 左侧按钮列表 -->
-			<template #buttons >
-				<a-space size="middle" style="margin-left: 12px;">
+      <vxe-toolbar perfect :refresh="{ query: reload }" export custom>
+        <!-- 左侧按钮列表 -->
+        <template #buttons>
+          <a-space size="middle" style="margin-left: 12px;">
 
-					<!--搜索区 -->
-					<!-- Kanban号 -->
-					<vxe-input size="mini" v-model="tablePage.params.kanbanCode" :placeholder="$ta('please|input|kanbanCode')" clearable></vxe-input>
-					<!-- 零件号码 -->
-					<vxe-input size="mini" v-model="tablePage.params.component" :placeholder="$ta('please|input|component')" clearable></vxe-input>
-					<!-- PVB代码 -->
-					<vxe-input size="mini" v-model="tablePage.params.pvbCode" :placeholder="$ta('please|input|pvbCode')" clearable></vxe-input>
+            <!--搜索区 -->
+            <!-- Kanban号 -->
+            <vxe-input size="mini" v-model="tablePage.params.kanbanCode" :placeholder="$ta('please|input|kanbanCode')" clearable></vxe-input>
+            <!-- 零件号码 -->
+            <vxe-input size="mini" v-model="tablePage.params.component" :placeholder="$ta('please|input|component')" clearable></vxe-input>
+            <!-- PVB代码 -->
+            <vxe-input size="mini" v-model="tablePage.params.pvbCode" :placeholder="$ta('please|input|pvbCode')" clearable></vxe-input>
 
-					<!--过滤搜索按钮 -->
-					<a-button size="small" type="text"  @click="searchEvent" >
-						<my-icon type="segicon-chaxun"/>{{$t('search')}}
-					</a-button>
-				</a-space>
-			</template>
+            <!--过滤搜索按钮 -->
+            <a-button size="small" type="primary" class="search-btn" @click="searchEvent" icon="search">
+              {{ $t('search') }}
+            </a-button>
+          </a-space>
+        </template>
 
-			<!-- 右侧按钮列表 -->
-			<template #tools>
-				<a-space size="middle" style="margin-right: 12px;" >
-          <!--重新获取BOM数据 按钮-->
-          <a-button size="small" type="text"  @click="regainDBEvent()" >
-            <a-icon type="read" />{{$t('regainDB')}}
-          </a-button>
-				</a-space>
-			</template>
-		</vxe-toolbar>
+        <!-- 右侧按钮列表 -->
+        <template #tools>
+          <a-space size="middle" style="margin-right: 12px;">
+            <!--重新获取KANBAN数据 按钮-->
+            <a-button size="small" type="primary" class="regain-btn" @click="regainDBEvent()" icon="reload">
+              {{$t('regainDB')}}
+            </a-button>
+          </a-space>
+        </template>
+      </vxe-toolbar>
 
-		<vxe-table
-				border
-				resizable
-				show-overflow
-				keep-source
-				ref="xTable"
-				:print-config="{}"
-				:export-config="{types: ['csv'], modes: ['current']}"
-				:loading="loading"
-				:edit-config="{trigger: 'click', mode: 'cell', showStatus: true}"
-				:row-config="{ isCurrent: true, isHover: true }"
-				:data="tableData"
-				:sort-config="{remote: false, trigger:'cell'}"
-		>
+      <vxe-table
+          border
+          resizable
+          show-overflow
+          show-header-overflow
+          keep-source
+          ref="xTable"
+          :print-config="{}"
+          :export-config="{types: ['csv'], modes: ['current']}"
+          :loading="loading"
+          :edit-config="{trigger: 'click', mode: 'cell', showStatus: true}"
+          :row-config="{ isCurrent: true, isHover: true }"
+          :data="tableData"
+          :sort-config="{remote: false, trigger:'cell'}"
+      >
 			<!-- 数据表格列 - 排序 -->
 			<vxe-column type="seq" title="No." width="60"></vxe-column>
 			<!-- 数据表格列 - Kanban号 -->
@@ -86,36 +93,32 @@
 			</vxe-column>
 		</vxe-table>
 
-		<!-- 分页 -->
-		<vxe-pager
-				:loading="loading"
-				:current-page="tablePage.currentPage"
-				:page-size="tablePage.pageSize"
-				:total="tablePage.totalResult"
-				:page-sizes="[ 1, 2, 10, 20, 100, 1000]"
-				:layouts="[ 'PrevPage', 'JumpNumber', 'NextPage', 'FullJump', 'Sizes', 'Total', ]"
-				@page-change="handlePageChange"
-		>
-		</vxe-pager>
-
-
-
-	</div>
+      <!-- 分页 -->
+      <vxe-pager
+          :loading="loading"
+          :current-page="tablePage.currentPage"
+          :page-size="tablePage.pageSize"
+          :total="tablePage.totalResult"
+          :page-sizes="[ 1, 2, 10, 20, 100, 1000]"
+          :layouts="[ 'PrevPage', 'JumpNumber', 'NextPage', 'FullJump', 'Sizes', 'Total', ]"
+          @page-change="handlePageChange"
+      >
+      </vxe-pager>
+    </el-card>
+  </div>
 </template>
 
 <script>
 
 
-	import {MyIcon} from '@/utils/icon-ant';
 	import VXETable from "vxe-table";
-	import backRouter from '@/components/seg/backRouter'
-	import {findPage, saveOrUpdateSapKanbanList} from "@/services/callMaterialService/baseKanbanInfo.js";
-	import {mapState} from "vuex";
+import {findPage, saveOrUpdateSapKanbanList} from "@/services/callMaterialService/baseKanbanInfo.js";
+import {mapState} from "vuex";
 
-	export default {
-		name: "baseKanbanInfo",
-		i18n: require("./i18n"),
-		components: {MyIcon,backRouter},
+export default {
+	name: "baseKanbanInfo",
+	i18n: require("./i18n"),
+	components: {},
 
 		/* 权限校验注入设置 */
 		authorize: {
@@ -148,6 +151,10 @@
 
 		/* 方法集合 */
 		methods: {
+			/* 返回上一页 */
+			onBackRouter() {
+				this.$router.go(-1);
+			},
 			/* 分页设置更改 */
 			handlePageChange({ currentPage, pageSize }) {
 				this.tablePage.currentPage = currentPage;
@@ -241,5 +248,5 @@
 
 
 <style scoped lang="less">
-
+@import "./index.less";
 </style>

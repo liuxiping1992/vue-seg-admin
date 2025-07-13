@@ -2,6 +2,7 @@ module.exports = {
     messages: {
         US: {
             /* 通用 */
+            bomOutDataManagement: 'BOM Out Data Management',
             count: 'Count',
             look: 'Look',
             new: 'New',
@@ -66,6 +67,7 @@ module.exports = {
 
         CN: {
             /* 通用 */
+            bomOutDataManagement: 'BOM输出数据管理',
             count: '数量',
             look: '查看',
             new: '新增',

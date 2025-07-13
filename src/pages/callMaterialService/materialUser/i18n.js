@@ -54,6 +54,7 @@ module.exports = {
             receive: 'Receive',
 
             /* -- */
+            userManagement: 'User Management',
             id: 'id',
             userName: 'userName',
             userId: 'userId',
@@ -128,6 +129,7 @@ module.exports = {
             receive: '接受',
 
             /* -- */
+            userManagement: '用户管理',
             id: 'id',
             userName: '用户登录名',
             userId: '用户工号',

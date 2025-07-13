@@ -54,6 +54,7 @@ module.exports = {
             receive: 'Receive',
 
             /* -- */
+            baseKanbanInfoManagement: 'Kanban Info Management',
             kanbanCode: 'kanbanCode',
             component: 'component',
             plant: 'plant',
@@ -119,6 +120,7 @@ module.exports = {
             receive: '接受',
 
             /* -- */
+            baseKanbanInfoManagement: '看板信息管理',
             kanbanCode: 'Kanban号',
             component: '零件号码',
             plant: '工厂代码',

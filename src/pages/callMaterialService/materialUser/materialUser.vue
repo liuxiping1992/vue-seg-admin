@@ -1,8 +1,14 @@
 <template>
   <div :style="`min-height: ${pageMinHeight}px`">
-    <back-router />
+    <el-card class="box-card">
+      <div slot="header" class="clearfix">
+        <a-button shape="round" size="small" @click="onBackRouter" icon="double-left">
+            {{$t('back')}}
+        </a-button>
+        <span class="box-card-title">{{ $t('userManagement') }}</span>
+      </div>
 
-    <vxe-toolbar perfect :refresh="{ query: reload }" import export custom>
+      <vxe-toolbar perfect :refresh="{ query: reload }" export custom>
       <!-- 左侧按钮列表 -->
       <template #buttons>
         <a-space size="middle" style="margin-left: 12px">
@@ -16,8 +22,7 @@
           ></vxe-input>
 
           <!--过滤搜索按钮 -->
-          <a-button size="small" type="text" @click="searchEvent">
-            <my-icon type="segicon-chaxun" />
+          <a-button size="small" type="primary" class="search-btn" @click="searchEvent" icon="search">
             {{ $t("search") }}
           </a-button>
         </a-space>
@@ -27,30 +32,28 @@
       <template #tools>
         <a-space size="middle" style="margin-right: 12px">
           <!--新增按钮-->
-          <a-button size="small" type="text" @click="insertEvent(0)">
-            <my-icon type="segicon-jia_sekuai" />
+          <a-button size="small" type="primary" class="add-btn" @click="insertEvent(0)" icon="plus">
             {{ $t("new") }}
           </a-button>
           <!--保存按钮 -->
-          <a-button size="small" type="text" @click="saveEvent">
-            <my-icon type="segicon-icon_baocun" />
+          <a-button size="small" type="primary" class="save-btn" @click="saveEvent" icon="save">
             {{ $t("save") }}
           </a-button>
           <!--还原按钮 -->
-          <a-button size="small" type="text" @click="revertEvent">
-            <my-icon type="segicon-chehuisekuai" />
+          <a-button size="small" type="primary" class="revert-btn" @click="revertEvent" icon="undo">
             {{ $t("revert") }}
           </a-button>
         </a-space>
       </template>
     </vxe-toolbar>
 
-    <vxe-table
-      border
-      resizable
-      show-overflow
-      keep-source
-      ref="xTable"
+      <vxe-table
+        border
+        resizable
+        show-overflow
+        show-header-overflow
+        keep-source
+        ref="xTable"
       :print-config="{}"
       :export-config="{ types: ['csv'], modes: ['current'] }"
       :import-config="{
@@ -125,10 +128,10 @@
         :title="$t('costCenter')"
         :visible="true"
       ></vxe-column>
-    </vxe-table>
+      </vxe-table>
 
-    <!-- 分页 -->
-    <vxe-pager
+      <!-- 分页 -->
+      <vxe-pager
       :loading="loading"
       :current-page="tablePage.currentPage"
       :page-size="tablePage.pageSize"
@@ -151,16 +154,15 @@
         'Total',
       ]"
       @page-change="handlePageChange"
-    >
-    </vxe-pager>
+      >
+      </vxe-pager>
+    </el-card>
   </div>
 </template>
 
 <script>
 import selectPage from './components/selectPage'
-import { MyIcon } from "@/utils/icon-ant";
 import VXETable from "vxe-table";
-import backRouter from "@/components/seg/backRouter";
 import {
   findPage,
   saveOrUpdateList,
@@ -172,7 +174,7 @@ import XEUtils from "xe-utils";
 export default {
   name: "materialUser",
   i18n: require("./i18n"),
-  components: { MyIcon, backRouter, selectPage },
+  components: { selectPage },
 
   /* 权限校验注入设置 */
   authorize: {},
@@ -201,6 +203,10 @@ export default {
 
   /* 方法集合 */
   methods: {
+    /** 返回上一页 **/
+    onBackRouter() {
+      this.$router.back();
+    },
     /* selectPage的回调 填写操作者数据*/
     loadOperatorBySelect(obj) {
       const _row = obj.temp;
@@ -259,7 +265,7 @@ export default {
       const $table = this.$refs.xTable;
       const record = { active: 1 };
       const { row: newRow } = await $table.insertAt(record, row);
-      await $table.setActiveCell(newRow, "name");
+      await $table.setActiveCell(newRow, "userFullName");
     },
     /* 操作表头 还原按钮 */
     async revertEvent() {
@@ -271,15 +277,12 @@ export default {
     },
     /* 操作表头 保存按钮 */
     async saveEvent() {
-      debugger;
       const $table = this.$refs.xTable;
       // 校验
       const errMap = await $table.validate().catch((errMap) => errMap);
       if (errMap) {
-        debugger;
         this.$message.error(this.$ta("rule|check|err"), 2);
       } else {
-        debugger;
         //const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
         const { insertRecords, updateRecords } = $table.getRecordset();
         const sendDataList = [...insertRecords, ...updateRecords];
@@ -348,4 +351,5 @@ export default {
 
 
 <style scoped lang="less">
+@import "./index.less";
 </style>

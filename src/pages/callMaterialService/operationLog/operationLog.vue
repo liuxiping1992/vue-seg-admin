@@ -1,8 +1,15 @@
 <template>
   <div :style="`min-height: ${pageMinHeight}px`">
-    <back-router/>
+    
+    <el-card class="box-card">
+        <div slot="header" class="clearfix">
+            <a-button shape="round" icon="double-left" @click="onBackRouter" >
+                {{$ta('back')}}
+            </a-button>
+            <span class="box-card-title">{{ $ta('operationLog') }}</span>
+        </div>
 
-    <vxe-toolbar perfect :refresh="{ query: reload }" export custom >
+        <vxe-toolbar perfect :refresh="{ query: reload }" export custom >
       <!-- 左侧按钮列表 -->
       <template #buttons >
         <a-space size="middle" style="margin-left: 12px;">
@@ -10,8 +17,6 @@
           <!--搜索区 -->
           <!-- 请求地址 -->
           <vxe-input size="mini" v-model="tablePage.params.requestUrl" :placeholder="$ta('please|input|requestUrl')" clearable></vxe-input>
-          <!-- 备注 -->
-          <vxe-input size="mini" v-model="tablePage.params.notes" :placeholder="$ta('please|input|notes')" clearable></vxe-input>
           <!-- 操作者 -->
           <vxe-input size="mini" v-model="tablePage.params.userName" :placeholder="$ta('please|input|userName')" clearable></vxe-input>
 
@@ -31,8 +36,8 @@
           >
           </el-date-picker>
           <!--过滤搜索按钮 -->
-          <a-button size="small" type="text"  @click="searchEvent" >
-            <my-icon type="segicon-chaxun"/>{{$t('search')}}
+          <a-button size="small" type="primary" class="search-btn" @click="searchEvent" icon="search">
+            {{$t('search')}}
           </a-button>
         </a-space>
       </template>
@@ -48,6 +53,7 @@
         border
         resizable
         show-overflow
+        show-header-overflow
         keep-source
         ref="xTable"
         :print-config="{}"
@@ -100,6 +106,7 @@
     </vxe-pager>
 
 
+    </el-card>
 
   </div>
 </template>
@@ -107,9 +114,7 @@
 <script>
 
 
-import {MyIcon} from '@/utils/icon-ant';
 import VXETable from "vxe-table";
-import backRouter from '@/components/seg/backRouter'
 import {findPage} from "@/services/callMaterialService/operationLog.js";
 import {mapState} from "vuex";
 import XEUtils from "xe-utils";
@@ -117,7 +122,7 @@ import XEUtils from "xe-utils";
 export default {
   name: "operationLog",
   i18n: require("./i18n"),
-  components: {MyIcon,backRouter},
+  components: {},
 
   /* 权限校验注入设置 */
   authorize: {
@@ -189,6 +194,10 @@ export default {
   /* 方法集合 */
   methods: {
 
+    /** 返回上一页 **/
+    onBackRouter() {
+        this.$router.back();
+    },
 
     /* 初始化 时间选择框 */
     intDatePicker(){
@@ -266,5 +275,5 @@ export default {
 
 
 <style scoped lang="less">
-
+@import "./index.less";
 </style>

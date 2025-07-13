@@ -54,8 +54,9 @@ module.exports = {
             receive: 'Receive',
 
             /* -- */
-                                    pvbCode: 'pvbCode',
-                        lineCode: 'lineCode',
+            basePvbInfoManagement: 'PVB Info Management',
+            pvbCode: 'pvbCode',
+            lineCode: 'lineCode',
                     },
 
         CN: {
@@ -112,8 +113,9 @@ module.exports = {
             receive: '接受',
 
             /* -- */
-                                    pvbCode: 'PVB代码',
-                        lineCode: '产线代码',
+            basePvbInfoManagement: 'PVB信息管理',
+            pvbCode: 'PVB代码',
+            lineCode: '产线代码',
                     }
     }
 }
