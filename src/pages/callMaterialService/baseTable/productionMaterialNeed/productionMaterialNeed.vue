@@ -1,8 +1,13 @@
 <template>
   <div :style="`min-height: ${pageMinHeight}px`">
-    <back-router/>
-
-    <vxe-toolbar perfect :refresh="{ query: reload }" export custom>
+    <el-card class="box-card">
+      <div slot="header" class="clearfix">
+        <a-button shape="round" size="small" @click="onBackRouter" icon="double-left">{{$t('back')}}</a-button>
+        <span class="box-card-title">{{ $ta('productionMaterialNeed') }}</span>
+      </div>
+      
+      <div class="table-container">
+        <vxe-toolbar perfect :refresh="{ query: reload }" export custom>
       <!-- 左侧按钮列表 -->
       <template #buttons>
         <a-space size="middle" style="margin-left: 12px;">
@@ -26,7 +31,7 @@
           </vxe-select>
 
           <!--过滤搜索按钮 -->
-          <a-button size="small" type="text" @click="searchEvent">
+          <a-button size="small" type="text" class="search-btn" @click="searchEvent">
             <my-icon type="segicon-chaxun"/>
             {{ $t('search') }}
           </a-button>
@@ -106,8 +111,8 @@
         @page-change="handlePageChange"
     >
     </vxe-pager>
-
-
+      </div>
+    </el-card>
   </div>
 </template>
 
@@ -116,14 +121,13 @@
 
 import {MyIcon} from '@/utils/icon-ant';
 import VXETable from "vxe-table";
-import backRouter from '@/components/seg/backRouter'
 import {findPage} from "@/services/callMaterialService/productionMaterialNeed.js";
 import {mapState} from "vuex";
 
 export default {
   name: "productionMaterialNeed",
   i18n: require("./i18n"),
-  components: {MyIcon, backRouter},
+  components: {MyIcon},
 
   /* 权限校验注入设置 */
   authorize: {},
@@ -154,6 +158,10 @@ export default {
 
   /* 方法集合 */
   methods: {
+    /* 返回上一页 */
+    onBackRouter() {
+      this.$router.go(-1);
+    },
 
     formatType(value){
       if(value === 1){
@@ -230,5 +238,5 @@ export default {
 
 
 <style scoped lang="less">
-
+@import "./index.less";
 </style>

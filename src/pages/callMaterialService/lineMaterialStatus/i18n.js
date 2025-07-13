@@ -67,6 +67,9 @@ module.exports = {
             updateTime: 'updateTime',
             active: 'Active',
             disActive: 'disActive',
+            
+            /* 页面标题 */
+            lineMaterialStatus: 'Production Line Status Report',
         },
 
         CN: {
@@ -136,6 +139,9 @@ module.exports = {
             updateTime: '更新时间',
             active: '生成中',
             disActive: '停止生产',
+            
+            /* 页面标题 */
+            lineMaterialStatus: '产线生产状态报表',
         }
     }
 }

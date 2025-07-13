@@ -1,0 +1,527 @@
+// ==========================================
+// 产线物料状态页面样式文件 - SEG企业风格
+// 文件位置：src/pages/callMaterialService/lineMaterialStatus/index.less
+// 作用页面：叫料服务 > 产线物料状态页面
+// ==========================================
+
+// SEG企业标准配色变量定义
+// 作用：定义全局配色方案，确保企业视觉统一性
+@seg-blue: #005286;      // SEG主蓝色 - 用于主要按钮、边框、文字
+@seg-green: #009164;     // SEG主绿色 - 用于成功状态、添加按钮  
+@seg-iron: #495E70;      // SEG铁灰色 - 用于次要文字、表格标题
+@seg-metal: #7C8B9C;     // SEG金属色 - 用于禁用状态、次要按钮
+@seg-gray: #BEC8D4;      // SEG浅灰色 - 用于边框、分割线、背景
+
+// ==========================================
+// SEG标准动画关键帧定义
+// 作用：为页面元素提供统一的动画效果
+// ==========================================
+
+/* 渐变背景动画 - 作用于卡片头部背景 */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 按钮点击动画 - 作用于所有可点击按钮 */
+@keyframes button-click {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);     // 按下时缩小5%
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 按钮悬停动画 - 作用于按钮hover状态 */
+@keyframes button-hover {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-1px);  // 悬停时上移1px
+  }
+}
+
+/* 加载旋转动画 - 作用于加载中的图标 */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);    // 360度旋转
+  }
+}
+
+// ==========================================
+// 页面主容器卡片样式
+// 作用：el-card组件，包裹整个页面内容
+// 位置：<el-card class="box-card">
+// ==========================================
+.box-card {
+  border-radius: 12px;                        // 圆角边框
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); // 阴影效果
+  overflow: visible !important;               // 确保内容不被裁切
+  
+  /* 卡片头部样式 - 包含标题和返回按钮 */
+  /deep/ .el-card__header {
+    padding: 8px 20px 8px 20px;               // 上下8px，左右20px内边距
+    /* SEG_Blue到SEG_Green的企业色渐变背景 */
+    background: linear-gradient(135deg, @seg-blue 0%, @seg-green 100%);
+    /* 添加动态渐变效果 */
+    background-size: 200% 200%;
+    animation: gradient-shift 6s ease infinite; // 6秒循环渐变动画
+    position: relative;
+    border-radius: 12px 12px 0 0;             // 只对上半部分圆角
+    
+    /* 光泽效果覆盖层 - 增强质感 */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 50%;                             // 只覆盖上半部分
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, transparent 100%);
+      border-radius: 12px 12px 0 0;
+      pointer-events: none;                    // 不影响点击事件
+    }
+    
+    /* 内阴影效果 - 增强立体感 */
+    box-shadow: 
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),  // 上边内高光
+      inset 0 -1px 0 rgba(0, 0, 0, 0.1);       // 下边内阴影
+  }
+  
+  /* 卡片主体内容区域 */
+  /deep/ .el-card__body {
+    overflow: visible !important;             // 确保表格等内容不被裁切
+    padding: 20px;                           // 内容区域内边距
+    border-radius: 0 0 12px 12px;            // 只对下半部分圆角
+  }
+}
+
+// ==========================================
+// 卡片头部布局容器
+// 作用：头部的flex布局容器，包含返回按钮和标题
+// 位置：<div slot="header" class="clearfix">
+// ==========================================
+.clearfix {
+  display: flex;                             // 弹性布局
+  justify-content: space-between;            // 两端对齐
+  align-items: center;                       // 垂直居中
+}
+
+/* 页面标题样式 - 显示在卡片头部中央 */
+.box-card-title {
+  font-size: 24px;                          // 标题字体大小
+  font-weight: 600;                         // 字体粗细
+  text-align: center;                       // 文字居中
+  flex: 1;                                  // 占据剩余空间
+  color: #fff;                              // 白色文字
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); // 文字阴影增强可读性
+  letter-spacing: 1px;                      // 字间距
+  margin: 0 20px;                           // 左右边距
+}
+
+// ==========================================
+// 返回按钮样式
+// 作用：页面头部的返回按钮
+// 位置：<a-button @click="onBackRouter">
+// ==========================================
+.clearfix .ant-btn {
+  background: linear-gradient(135deg, @seg-metal 0%, @seg-gray 100%); // 金属色渐变背景
+  border: none;                             // 无边框
+  color: #fff;                              // 白色文字
+  font-weight: 500;                         // 字体粗细
+  box-shadow: 0 2px 4px rgba(124, 139, 156, 0.3); // 阴影效果
+  transition: all 0.3s ease;               // 过渡动画
+  position: relative;
+  overflow: hidden;                         // 隐藏光泽效果溢出
+  
+  /* 光泽扫过效果 */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;                           // 初始位置在左侧外部
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;           // 光泽移动动画
+  }
+  
+  /* 悬停时触发光泽扫过 */
+  &:hover::before {
+    left: 100%;                           // 移动到右侧外部
+  }
+  
+  /* 悬停状态样式 */
+  &:hover {
+    background: linear-gradient(135deg, @seg-blue 0%, @seg-green 100%); // 悬停时变为主色调
+    transform: translateY(-1px);          // 上移1px
+    box-shadow: 0 4px 8px rgba(0, 82, 134, 0.4); // 增强阴影
+    color: #fff;
+  }
+  
+  /* 点击状态动画 */
+  &:active {
+    animation: button-click 0.15s ease;   // 点击时缩放动画
+  }
+}
+
+// ==========================================
+// VXE表格工具栏按钮样式
+// 作用：vxe-toolbar中的所有按钮
+// 位置：<vxe-toolbar> 内的 <a-button>
+// ==========================================
+/deep/ .vxe-toolbar {
+  .ant-btn {
+    display: inline-flex;                   // 内联弹性布局
+    align-items: center;                    // 垂直居中
+    height: 28px;                          // 固定高度
+    padding: 0 8px;                        // 左右内边距
+    border-radius: 4px;                     // 圆角
+    font-weight: 500;                       // 字体粗细
+    font-size: 12px;                        // 字体大小
+    transition: all 0.3s ease;             // 过渡动画
+    position: relative;
+    overflow: hidden;                       // 隐藏光泽效果溢出
+    
+    /* 按钮光泽扫过效果 */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    &:hover::before {
+      left: 100%;
+    }
+    
+    /* 按钮图标样式 */
+    .anticon {
+      margin-right: 4px;                    // 图标右边距
+      font-size: 12px;                      // 图标大小
+    }
+    
+    /* 点击动画 */
+    &:active {
+      animation: button-click 0.15s ease;
+    }
+    
+    /* 加载状态样式 */
+    &.ant-btn-loading {
+      .anticon {
+        animation: spin 1s linear infinite; // 加载图标旋转
+      }
+    }
+    
+    // ==========================================
+    // 分类按钮样式 - 根据功能使用不同颜色主题
+    // ==========================================
+    
+    /* 搜索按钮 - 蓝色主题 */
+    /* 作用：触发搜索功能的按钮 */
+    &.search-btn {
+      background: linear-gradient(135deg, @seg-blue 0%, lighten(@seg-blue, 10%) 100%);
+      border: none;
+      color: #fff;
+      box-shadow: 0 2px 4px rgba(0, 82, 134, 0.3);
+      
+      &:hover {
+        background: linear-gradient(135deg, @seg-blue 0%, @seg-green 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0, 82, 134, 0.4);
+        color: #fff;
+      }
+    }
+  }
+  
+  // ==========================================
+  // VXE输入框样式
+  // 作用：工具栏中的搜索输入框
+  // 位置：<vxe-input> 组件
+  // ==========================================
+  .vxe-input {
+    .vxe-input--inner {
+      border: 1px solid rgba(0, 82, 134, 0.3);  // 淡蓝色边框
+      border-radius: 4px;                        // 圆角
+      transition: all 0.3s ease;                 // 过渡动画
+      
+      /* 聚焦状态 - 输入框获得焦点时 */
+      &:focus {
+        border-color: @seg-blue;                 // 边框变为主蓝色
+        box-shadow: 0 0 0 2px rgba(0, 82, 134, 0.2); // 蓝色外发光
+      }
+      
+      /* 悬停状态 */
+      &:hover {
+        border-color: rgba(0, 82, 134, 0.5);    // 深化边框颜色
+      }
+      
+      /* 占位文字颜色 */
+      &::placeholder {
+        color: @seg-metal;                       // 金属色占位文字
+      }
+    }
+  }
+}
+
+// ==========================================
+// 工具栏按钮区域容器样式
+// 作用：优化搜索区域的输入框样式
+// 位置：工具栏左侧的搜索区域
+// ==========================================
+/deep/ .vxe-toolbar {
+  .ant-space {
+    /* 左侧搜索区域 - 包含搜索输入框和搜索按钮 */
+    &[style*="margin-left"] {
+      .vxe-input {
+        min-width: 180px;                      // 最小宽度确保输入体验
+        
+        .vxe-input--inner {
+          height: 28px;                        // 与按钮高度一致
+          border: 1px solid rgba(0, 82, 134, 0.3);
+          border-radius: 4px;
+          transition: all 0.3s ease;
+          font-size: 12px;                     // 字体大小
+          
+          &:focus {
+            border-color: @seg-blue;
+            box-shadow: 0 0 0 2px rgba(0, 82, 134, 0.2);
+          }
+          
+          &:hover {
+            border-color: rgba(0, 82, 134, 0.5);
+          }
+        }
+      }
+    }
+  }
+}
+
+// ==========================================
+// 表格容器样式 - 统一风格
+// 作用：包裹表格和工具栏的容器
+// 位置：需要在Vue文件中添加对应的容器元素
+// 目的：提供统一的表格外观和布局
+// ==========================================
+.table-container {
+  background: #fff;                          // 白色背景
+  border-radius: 6px;                        // 圆角边框
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); // 轻微阴影
+  
+  .vxe-toolbar {
+    border-bottom: 1px solid #e8e8e8;       // 工具栏底部分割线
+  }
+}
+
+// ==========================================
+// VXE工具栏边框样式增强
+// 作用：美化工具栏外观，与表格形成统一风格
+// 位置：所有vxe-toolbar组件
+// ==========================================
+/deep/ .vxe-toolbar {
+  border-bottom: 1px solid #e8e8e8;         // 底部边框分割线
+  background: #fafafa;                       // 浅灰色背景
+  padding: 8px 12px;                         // 内边距
+  border-radius: 6px 6px 0 0;               // 只对上方圆角
+}
+
+// ==========================================
+// 表格样式增强
+// 作用：美化VXE表格外观，提供更好的视觉体验
+// 位置：页面中的vxe-table组件
+// ==========================================
+.vxe-table {
+  border-radius: 8px;                        // 表格圆角
+  overflow: hidden;                          // 隐藏溢出内容
+  
+  /* 表格头部样式 */
+  .vxe-table--header {
+    /* SEG色彩的淡化渐变背景 */
+    background: linear-gradient(135deg, fade(@seg-blue, 10%) 0%, fade(@seg-green, 10%) 100%);
+    
+    .vxe-header--column {
+      font-weight: 600;                      // 表头字体加粗
+      color: @seg-iron;                      // 表头文字颜色
+    }
+  }
+  
+  /* 表格行悬停效果 */
+  .vxe-body--row {
+    &:hover {
+      /* 悬停时的淡化渐变背景 */
+      background: linear-gradient(135deg, fade(@seg-blue, 5%) 0%, fade(@seg-green, 5%) 100%);
+    }
+  }
+}
+
+// ==========================================
+// 特殊行状态样式
+// 作用：为不同状态的表格行提供视觉区分
+// 位置：表格行的动态样式类
+// ==========================================
+
+/* 启用生产状态行 - 绿色背景 */
+.row-active {
+  background-color: @seg-green !important;
+  color: #ffffff !important;
+  
+  &:hover {
+    background-color: darken(@seg-green, 5%) !important;
+  }
+}
+
+/* 停止生产状态行 - 金属色背景 */
+.row-disabled {
+  background-color: @seg-metal !important;
+  color: #ffffff !important;
+  
+  &:hover {
+    background-color: darken(@seg-metal, 5%) !important;
+  }
+}
+
+/* 未知状态行 - 红色背景 */
+.row-unknown {
+  background-color: #cb0000 !important;
+  color: #ffffff !important;
+  
+  &:hover {
+    background-color: darken(#cb0000, 5%) !important;
+  }
+}
+
+// ==========================================
+// 状态标签样式增强
+// 作用：美化表格中的状态标签显示
+// 位置：表格中的 a-tag 组件
+// ==========================================
+/deep/ .ant-tag {
+  border-radius: 12px;                       // 圆角标签
+  padding: 2px 8px;                          // 内边距
+  font-weight: 500;                          // 字体粗细
+  font-size: 11px;                           // 字体大小
+  border: none;                              // 无边框
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); // 轻微阴影
+  transition: all 0.3s ease;                 // 过渡动画
+  
+  /* 悬停效果 */
+  &:hover {
+    transform: translateY(-1px);             // 上移效果
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); // 增强阴影
+  }
+}
+
+// ==========================================
+// 加载状态样式
+// 作用：表格加载时的视觉效果
+// 位置：表格加载状态
+// ==========================================
+/deep/ .vxe-table--loading {
+  .vxe-loading {
+    background: rgba(255, 255, 255, 0.9);    // 半透明白色背景
+    
+    .vxe-loading--spinner {
+      color: @seg-blue;                       // 加载图标颜色
+      animation: spin 1s linear infinite;     // 旋转动画
+    }
+  }
+}
+
+// ==========================================
+// 工具提示样式
+// 作用：鼠标悬停时的提示信息样式
+// 位置：各种tooltip组件
+// ==========================================
+/deep/ .el-tooltip__popper {
+  background: @seg-iron;                      // 背景色
+  color: #fff;                               // 文字颜色
+  border-radius: 6px;                        // 圆角
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); // 阴影
+  
+  .popper__arrow {
+    border-top-color: @seg-iron;             // 箭头颜色
+  }
+}
+
+// ==========================================
+// 响应式设计 - 移动端适配
+// 作用：在屏幕宽度小于768px时的样式调整
+// 目的：确保在移动设备上的良好显示效果
+// ==========================================
+@media (max-width: 768px) {
+  /* 移动端标题字体调整 */
+  .box-card-title {
+    font-size: 20px;                          // 移动端标题字体缩小
+    margin: 0 10px;                           // 减少左右边距
+  }
+  
+  /* 移动端工具栏调整 */
+  /deep/ .vxe-toolbar {
+    padding: 6px 8px;                         // 减少内边距
+    
+    .ant-btn {
+      height: 26px;                           // 减少按钮高度
+      padding: 0 6px;                         // 减少按钮内边距
+      font-size: 11px;                        // 减少字体大小
+      
+      .anticon {
+        font-size: 11px;                      // 减少图标大小
+        margin-right: 3px;                    // 减少图标右边距
+      }
+    }
+  }
+  
+  /* 移动端搜索区域调整 */
+  .vxe-toolbar--wrapper-left {
+    .ant-space {
+      margin-left: 8px;                       // 减少左边距
+      
+      .vxe-input {
+        min-width: 140px;                     // 减少输入框最小宽度
+        
+        .vxe-input--inner {
+          height: 26px;                       // 与按钮高度一致
+          font-size: 11px;                    // 减少字体大小
+        }
+      }
+    }
+  }
+  
+  /* 移动端表格调整 */
+  .vxe-table {
+    font-size: 11px;                          // 减少表格字体大小
+    
+    .vxe-header--column {
+      padding: 6px 4px;                       // 减少表头内边距
+    }
+    
+    .vxe-body--column {
+      padding: 6px 4px;                       // 减少表格单元格内边距
+    }
+  }
+  
+  /* 移动端状态标签调整 */
+  /deep/ .ant-tag {
+    font-size: 10px;                          // 减少标签字体大小
+    padding: 1px 6px;                         // 减少标签内边距
+  }
+}

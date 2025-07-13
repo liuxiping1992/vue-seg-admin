@@ -62,6 +62,7 @@ module.exports = {
 
             call: 'Call',
             disCall: 'DisCall',
+            filterBomData: 'Filtered Materials',
         },
 
         CN: {
@@ -126,6 +127,7 @@ module.exports = {
 
             call: '叫料',
             disCall: '不叫料',
+            filterBomData: '过滤掉的物料',
         }
     }
 }

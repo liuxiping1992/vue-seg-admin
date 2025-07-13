@@ -70,6 +70,9 @@ module.exports = {
             use: 'Use',
             createTime: 'createTime',
             updateTime: 'updateTime',
+            
+            /* 页面专用 */
+            productionMaterialNeed: 'Product Assembly Requirements Report',
         },
 
         CN: {
@@ -142,6 +145,9 @@ module.exports = {
             use: '已使用',
             createTime: '创建时间',
             updateTime: '更新时间',
+            
+            /* 页面专用 */
+            productionMaterialNeed: '产品总成需求报表',
         }
     }
 }

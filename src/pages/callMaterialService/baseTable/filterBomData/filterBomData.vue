@@ -1,6 +1,10 @@
 <template>
   <div :style="`min-height: ${pageMinHeight}px`">
-    <back-router/>
+    <el-card class="box-card">
+      <div slot="header" class="clearfix">
+        <a-button shape="round" size="small" @click="onBackRouter" icon="double-left">{{$t('back')}}</a-button>
+        <span class="box-card-title">{{$t('filterBomData')}}</span>
+      </div>
 
     <vxe-toolbar perfect :refresh="{ query: reload }" import export custom >
       <!-- 左侧按钮列表 -->
@@ -13,7 +17,7 @@
           <!-- 零件号码 -->
           <vxe-input size="mini" v-model="tablePage.params.component" :placeholder="$ta('please|input|component')" clearable></vxe-input>
           <!--过滤搜索按钮 -->
-          <a-button size="small" type="text"  @click="searchEvent" >
+          <a-button size="small" type="text" class="search-btn" @click="searchEvent" >
             <my-icon type="segicon-chaxun"/>{{$t('search')}}
           </a-button>
         </a-space>
@@ -23,15 +27,15 @@
       <template #tools>
         <a-space size="middle" style="margin-right: 12px;" >
           <!--新增按钮-->
-          <a-button size="small" type="text"  @click="insertEvent(0)" >
+          <a-button size="small" type="text" class="new-btn" @click="insertEvent(0)" >
             <my-icon type="segicon-jia_sekuai"/>{{$t('new')}}
           </a-button>
           <!--保存按钮 -->
-          <a-button size="small" type="text"  @click="saveEvent" >
+          <a-button size="small" type="text" class="save-btn" @click="saveEvent" >
             <my-icon type="segicon-icon_baocun"/>{{$t('save')}}
           </a-button>
           <!--还原按钮 -->
-          <a-button size="small" type="text"  @click="revertEvent" >
+          <a-button size="small" type="text" class="revert-btn" @click="revertEvent" >
             <my-icon type="segicon-chehuisekuai"/>{{$t('revert')}}
           </a-button>
         </a-space>
@@ -105,8 +109,7 @@
     >
     </vxe-pager>
 
-
-
+    </el-card>
   </div>
 </template>
 
@@ -115,7 +118,6 @@
 
 import {MyIcon} from '@/utils/icon-ant';
 import VXETable from "vxe-table";
-import backRouter from '@/components/seg/backRouter'
 import {findPage, saveOrUpdateList,importExcel} from "@/services/callMaterialService/filterBomData.js";
 import {mapState} from "vuex";
 import XEUtils from "xe-utils";
@@ -123,7 +125,7 @@ import XEUtils from "xe-utils";
 export default {
   name: "filterBomData",
   i18n: require("./i18n"),
-  components: {MyIcon,backRouter},
+  components: {MyIcon},
 
   /* 权限校验注入设置 */
   authorize: {
@@ -156,6 +158,11 @@ export default {
 
   /* 方法集合 */
   methods: {
+
+    /* 返回上一页 */
+    onBackRouter() {
+      this.$router.go(-1);
+    },
 
     /* 格式化显示 active 字段 */
     formatActive (value) {
@@ -311,5 +318,5 @@ export default {
 
 
 <style scoped lang="less">
-
+@import "./index.less";
 </style>
