@@ -8,7 +8,7 @@
               <!-- 当前生产 -->
               <a-col :span="12">
 
-                <a-tabs defaultActiveKey="2" style="background-color: #FFFFFF; height: 250px">
+                <a-tabs defaultActiveKey="2" class="seg-tabs-hover">
                   <a-tab-pane key="1">
                     <span slot="tab">
                       <a-icon type="compass"/>{{$t('productionStatus')}}
@@ -30,7 +30,7 @@
               </a-col>
               <!-- 看板状态 -->
               <a-col :span="12">
-                <kanBanStatus :inputData="this.controlBoardVO.kanBanStatus"></kanBanStatus>
+                <kanBanStatus class="seg-kanban-hover" :inputData="this.controlBoardVO.kanBanStatus"></kanBanStatus>
               </a-col>
             </a-row>
             <a-row :gutter="16" >
@@ -186,15 +186,5 @@ export default {
 
 
 <style scoped lang="less">
-.card-top {
-  height: 250px;
-}
-.card-bottom {
-  margin-top: 16px;
-}
-.card-background-color {
-  background-color: #FFFFFF;
-}
-
-
+@import './index.less';
 </style>

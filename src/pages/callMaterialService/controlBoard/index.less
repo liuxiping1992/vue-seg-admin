@@ -1,0 +1,450 @@
+// ==========================================
+// 叫料服务控制面板页面样式
+// 文件位置：src/pages/callMaterialService/controlBoard/index.less
+// 作用页面：控制面板主页面
+// 保持原有效果，仅将样式从vue文件中提取到less文件
+// ==========================================
+
+
+
+// ==========================================
+// SEG企业标准配色变量定义
+// 作用：定义全局配色方案，确保企业视觉统一性
+// ==========================================
+@seg-blue: #005286;      // SEG主蓝色 - 用于主要按钮、边框、文字
+@seg-green: #009164;     // SEG主绿色 - 用于成功状态、添加按钮  
+@seg-iron: #495E70;      // SEG铁灰色 - 用于次要文字、表格标题
+@seg-metal: #7C8B9C;     // SEG金属色 - 用于禁用状态、次要按钮
+@seg-gray: #BEC8D4;      // SEG浅灰色 - 用于边框、分割线、背景
+@seg-white: #ffffff;     // 白色
+@seg-hover: #e6f7ff;     // 悬停色
+@seg-selected: #bae7ff;  // 选中色
+@seg-orange: #fa8c16;    // SEG橙色 - 警告状态
+@seg-red: #ff4d4f;       // SEG红色 - 错误状态
+
+// ==========================================
+// SEG标准动画关键帧定义
+// 作用：为控制面板提供统一的动画效果
+// ==========================================
+
+/* 卡片悬停动画 - 作用于卡片hover状态 */
+@keyframes card-hover {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    transform: translateY(-4px) scale(1.01);
+  }
+}
+
+/* 光泽扫过动画 - 作用于卡片悬停时的光泽效果 */
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* 脉冲动画 - 作用于重要元素的呼吸效果 */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 82, 134, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(0, 82, 134, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 82, 134, 0);
+  }
+}
+
+/* 图标旋转动画 - 标签页图标hover效果 */
+@keyframes icon-rotate {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+/* 渐入动画 - 页面加载时的渐入效果 */
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 标签页发光动画 */
+@keyframes tab-glow {
+  0%, 100% {
+    box-shadow: 0 2px 8px rgba(0, 82, 134, 0.2);
+  }
+  50% {
+    box-shadow: 0 4px 16px rgba(0, 82, 134, 0.4);
+  }
+}
+
+
+// ==========================================
+// 页面整体动画效果
+// 作用：为整个控制面板添加加载动画
+// ==========================================
+.ant-row {
+  animation: fade-in 0.6s ease-out;
+}
+
+// ==========================================
+// SEG风格卡片样式 - 增强版
+// 作用：为控制面板卡片添加动画和交互效果
+// ==========================================
+.ant-card, .card-top, .card-bottom {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 12px;
+  border: 1px solid @seg-gray;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  
+  /* 光泽效果覆盖层 */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.3), 
+      transparent
+    );
+    z-index: 1;
+    transition: left 0.6s ease;
+  }
+  
+  /* 卡片内容区域 */
+  .ant-card-body {
+    position: relative;
+    z-index: 2;
+  }
+  
+  /* 悬停状态 */
+  &:hover {
+    border-color: @seg-blue;
+    box-shadow: 0 8px 25px rgba(0, 82, 134, 0.2);
+    animation: card-hover 0.3s ease forwards;
+    
+    /* 触发光泽扫过效果 */
+    &::before {
+      left: 100%;
+    }
+  }
+}
+
+// ==========================================
+// 顶部卡片样式
+// 作用：控制面板右侧顶部区域的卡片（柱状图区域）
+// 位置：class="card-top"
+// 说明：固定高度250px，确保与左侧标签页组件高度一致
+// ==========================================
+.card-top {
+  height: 250px;
+  background: linear-gradient(145deg, #ffffff 0%, #fafbfc 100%);
+}
+
+// ==========================================
+// 底部卡片样式
+// 作用：控制面板下半部分区域的卡片
+// 位置：class="card-bottom"
+// 说明：添加16px上边距，与上半部分保持合适间距
+// ==========================================
+.card-bottom {
+  margin-top: 16px;
+  background: linear-gradient(145deg, #ffffff 0%, #fafbfc 100%);
+}
+
+// ==========================================
+// 卡片背景色样式
+// 作用：统一卡片背景颜色
+// 位置：class="card-background-color"
+// 说明：设置白色背景，确保内容区域有清晰的背景色区分
+// ==========================================
+.card-background-color {
+  background-color: #FFFFFF;
+}
+
+// ==========================================
+// Tabs组件SEG风格样式 - 简化版本
+// ==========================================
+// ==========================================
+// SEG风格标签页样式 - 增强动画版
+// 作用：为控制面板标签页添加丰富的动画效果
+// ==========================================
+
+// 特定标签页悬停放大效果
+.seg-tabs-hover {
+  background-color: #FFFFFF;
+  height: 250px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  
+  &:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 82, 134, 0.15);
+    border-color: @seg-blue;
+  }
+}
+
+// 看板状态悬停动画效果
+.seg-kanban-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  
+  &:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 82, 134, 0.15);
+    border-color: @seg-blue;
+  }
+}
+
+/deep/ .ant-tabs {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  
+  .ant-tabs-bar {
+    border-bottom: 1px solid rgba(0, 82, 134, 0.1);
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(250, 251, 252, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    border-radius: 12px 12px 0 0;
+    
+    .ant-tabs-nav {
+      .ant-tabs-tab {
+        padding: 10px 18px;
+        font-size: 14px;
+        font-weight: 500;
+        color: @seg-iron;
+        background: transparent;
+        border-radius: 8px 8px 0 0;
+        margin-right: 4px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        
+        /* 光泽效果覆盖层 */
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, 
+            transparent, 
+            rgba(255, 255, 255, 0.4), 
+            transparent
+          );
+          transition: left 0.6s ease;
+          z-index: 1;
+        }
+        
+        /* 标签页内容 */
+        .anticon {
+          transition: transform 0.3s ease;
+          margin-right: 6px;
+        }
+        
+        /* 悬停效果 */
+        &:hover {
+          color: @seg-blue;
+          background: linear-gradient(135deg, 
+            fade(@seg-blue, 8%) 0%, 
+            fade(@seg-green, 8%) 100%
+          );
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0, 82, 134, 0.15);
+          
+          /* 触发光泽扫过效果 */
+          &::before {
+            left: 100%;
+          }
+          
+          /* 图标旋转效果 */
+          .anticon {
+            animation: icon-rotate 0.6s ease;
+          }
+        }
+        
+        /* 激活状态 */
+        &.ant-tabs-tab-active {
+          color: #fff;
+          background: linear-gradient(135deg, @seg-blue 0%, @seg-green 100%);
+          border-color: @seg-blue;
+          box-shadow: 0 4px 16px rgba(0, 82, 134, 0.3);
+          animation: tab-glow 2s ease-in-out infinite;
+          
+          &:hover {
+            color: #fff;
+            background: linear-gradient(135deg, 
+              lighten(@seg-blue, 5%) 0%, 
+              lighten(@seg-green, 5%) 100%
+            );
+            transform: translateY(-2px);
+          }
+          
+          .anticon {
+            animation: pulse 2s infinite;
+          }
+        }
+        
+        /* 禁用状态 */
+        &.ant-tabs-tab-disabled {
+          color: @seg-gray;
+          cursor: not-allowed;
+          opacity: 0.6;
+          
+          &:hover {
+            background: transparent;
+            color: @seg-gray;
+            transform: none;
+            box-shadow: none;
+          }
+        }
+      }
+    }
+    
+    /* 激活指示条 */
+    .ant-tabs-ink-bar {
+      background: linear-gradient(135deg, @seg-blue 0%, @seg-green 100%);
+      height: 3px;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+  }
+  
+  /* 标签页内容区域 */
+  .ant-tabs-content {
+    padding: 0;
+    position: relative;
+    
+    .ant-tabs-tabpane {
+      animation: fade-in 0.4s ease-out;
+    }
+  }
+  
+  /* 底部大tabs区域特殊样式 */
+  &.card-bottom {
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    
+    &:hover {
+      box-shadow: 0 8px 25px rgba(0, 82, 134, 0.15);
+    }
+  }
+}
+
+// ==========================================
+// 加载动画增强
+// 作用：美化Spin加载组件
+// ==========================================
+/deep/ .ant-spin {
+  .ant-spin-dot {
+    .ant-spin-dot-item {
+      background-color: @seg-blue;
+      
+      &:nth-child(1) {
+        animation-delay: 0s;
+      }
+      &:nth-child(2) {
+        animation-delay: 0.1s;
+      }
+      &:nth-child(3) {
+        animation-delay: 0.2s;
+      }
+      &:nth-child(4) {
+        animation-delay: 0.3s;
+      }
+    }
+  }
+  
+  .ant-spin-text {
+    color: @seg-blue;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// ==========================================
+// 列布局动画增强
+// 作用：为不同列添加错开的动画效果
+// ==========================================
+.ant-col {
+  &:nth-child(1) {
+    animation: fade-in 0.6s ease-out;
+  }
+  
+  &:nth-child(2) {
+    animation: fade-in 0.8s ease-out;
+  }
+  
+  &:nth-child(3) {
+    animation: fade-in 1.0s ease-out;
+  }
+}
+
+// ==========================================
+// 响应式设计
+// ==========================================
+@media (max-width: 768px) {
+  .ant-tabs {
+    .ant-tabs-bar {
+      padding: 0 8px;
+      
+      .ant-tabs-nav {
+        .ant-tabs-tab {
+          padding: 8px 12px;
+          font-size: 12px;
+          
+          .anticon {
+            font-size: 14px;
+            margin-right: 4px;
+          }
+        }
+      }
+    }
+    
+    .ant-tabs-content {
+      padding: 8px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .ant-tabs {
+    .ant-tabs-bar {
+      .ant-tabs-nav {
+        .ant-tabs-tab {
+          padding: 6px 8px;
+          font-size: 11px;
+          
+          .anticon {
+            font-size: 12px;
+            margin-right: 2px;
+          }
+        }
+      }
+    }
+  }
+}
