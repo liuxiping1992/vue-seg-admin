@@ -15,3 +15,5 @@
   同步 BASE-COPY分支1.0.1-RELEASE的所有修改。合并冲突RELEASE.md文件，接受BASE-COPY的修改
 - 1.0.6-RELEASE 
   重构页面样式
+- 1.0.7-RELEASE 
+  修复菜单页面权限设置
