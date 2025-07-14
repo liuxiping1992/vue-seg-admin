@@ -13,3 +13,5 @@
   修复动态环图的显示
 - 1.0.5-RELEASE 
   同步 BASE-COPY分支1.0.1-RELEASE的所有修改。合并冲突RELEASE.md文件，接受BASE-COPY的修改
+- 1.0.6-RELEASE 
+  重构页面样式
