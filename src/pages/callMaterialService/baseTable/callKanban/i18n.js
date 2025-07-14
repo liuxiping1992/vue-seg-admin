@@ -74,6 +74,13 @@ module.exports = {
             runSAPCall: 'Run SAP Call',
             runSAPCallMsg: 'Run SAP to request materials. Manually run, only trigger 10 cards.',
             runSAPCallErrMsg: 'Calling for Kanban, rejecting duplicate execution.',
+            
+            /* 页面标题和通用消息 */
+            callKanban: 'Kanban Material Call Report',
+            loadDataSuccess: 'Data loaded successfully',
+            ruleValidateError: 'Rule validation error',
+            saveSuccess: 'Save successful',
+            saveFailed: 'Save failed',
         },
 
         CN: {
@@ -150,6 +157,13 @@ module.exports = {
             runSAPCall: '运行SAP叫料',
             runSAPCallMsg: '运行SAP叫料。手动运行，只触发10张。',
             runSAPCallErrMsg: '正在叫看板中，拒绝重复执行。',
+            
+            /* 页面标题和通用消息 */
+            callKanban: '看板叫料报表',
+            loadDataSuccess: '数据加载成功',
+            ruleValidateError: '规则校验错误',
+            saveSuccess: '保存成功',
+            saveFailed: '保存失败',
         }
     }
 }
