@@ -61,19 +61,19 @@
         "key": 1,
         "i18nKey": "sapDataManage.items.bomOutData",
         "route": "/callMaterialService/bomOutData",
-        "permission": null
+        "permission": "goToManage"
       },
       {
         "key": 2,
         "i18nKey": "sapDataManage.items.baseKanbanInfo",
         "route": "/callMaterialService/baseKanbanInfo",
-        "permission": null
+        "permission": "goToManage"
       },
       {
         "key": 3,
         "i18nKey": "sapDataManage.items.componentUseCount",
         "route": "/callMaterialService/componentUseCount",
-        "permission": null
+        "permission": "goToManage"
       }
     ]
   },
@@ -87,43 +87,43 @@
         "key": 1,
         "i18nKey": "staticMaterialManage.items.materialUser",
         "route": "/callMaterialService/materialUser",
-        "permission": null
+        "permission": "goToManage"
       },
       {
         "key": 2,
         "i18nKey": "staticMaterialManage.items.basePvbInfo",
         "route": "/callMaterialService/basePvbInfo",
-        "permission": null
+        "permission": "goToManage"
       },
       {
         "key": 3,
         "i18nKey": "staticMaterialManage.items.relPvbUser",
         "route": "/callMaterialService/relPvbUser",
-        "permission": null
+        "permission": "goToManage"
       },
       {
         "key": 4,
         "i18nKey": "staticMaterialManage.items.pvbMaterial",
         "route": "/callMaterialService/pvbMaterial",
-        "permission": null
+        "permission": "goToManage"
       },
       {
         "key": 5,
         "i18nKey": "staticMaterialManage.items.productionBOMCallMaterial",
         "route": "/callMaterialService/productionBOMCallMaterial",
-        "permission": null
+        "permission": "goToManage"
       },
       {
         "key": 6,
         "i18nKey": "staticMaterialManage.items.availabilityStaticMaterial",
         "route": "/callMaterialService/availabilityStaticMaterial",
-        "permission": null
+        "permission": "goToManage"
       },
       {
         "key": 7,
         "i18nKey": "staticMaterialManage.items.filterBomData",
         "route": "/callMaterialService/filterBomData",
-        "permission": null
+        "permission": "goToManage"
       }
     ]
   },
