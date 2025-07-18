@@ -17,3 +17,5 @@
   重构页面样式
 - 1.0.7-RELEASE 
   修复菜单页面权限设置
+- 1.0.8-RELEASE 
+  修复controlBoard页面动画冲突
